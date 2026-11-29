@@ -1,663 +1,154 @@
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080817">
+<meta name="description" content="BRAVO2 STUDIOS Game Hub — discover, publish and play games.">
 <title>BRAVO2 STUDIOS — Game Hub</title>
 
 <style>
-* {
-  box-sizing: border-box;
-  -webkit-tap-highlight-color: transparent;
-}
-
-:root {
-  --purple: #8b35ff;
-  --blue: #00c8ff;
-  --pink: #ff267e;
-  --gold: #d4af37;
-  --bg: #070711;
-}
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: var(--bg);
-  color: white;
-  min-height: 100vh;
-  overflow-x: hidden;
-}
-
-/* GAMING BACKGROUND */
-
-body::before {
-  content: "";
-  position: fixed;
-  inset: -30%;
-  z-index: -3;
-  background:
-    radial-gradient(circle at 20% 25%, #7900ff55, transparent 35%),
-    radial-gradient(circle at 80% 30%, #005dff44, transparent 35%),
-    radial-gradient(circle at 50% 85%, #ff005522, transparent 35%);
-  filter: blur(35px);
-  animation: backgroundMove 13s ease-in-out infinite alternate;
-}
-
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  pointer-events: none;
-  background-image:
-    linear-gradient(#ffffff09 1px, transparent 1px),
-    linear-gradient(90deg,#ffffff09 1px,transparent 1px);
-  background-size: 42px 42px;
-  mask-image: linear-gradient(to bottom,black,transparent 90%);
-}
-
-@keyframes backgroundMove {
-  0% { transform: translate(-3%,0) rotate(0deg); }
-  100% { transform: translate(3%,3%) rotate(8deg); }
-}
-
-/* FLOATING LIGHTS */
-
-.orb {
-  position: fixed;
-  width: 180px;
-  height: 180px;
-  border-radius: 50%;
-  filter: blur(75px);
-  opacity: .18;
-  pointer-events: none;
-  z-index: -1;
-  animation: floatOrb 10s ease-in-out infinite alternate;
-}
-
-.orb.one {
-  background: #8b35ff;
-  top: 15%;
-  left: -90px;
-}
-
-.orb.two {
-  background: #00c8ff;
-  bottom: 10%;
-  right: -90px;
-  animation-delay: -4s;
-}
-
-@keyframes floatOrb {
-  to { transform: translate(80px,100px) scale(1.5); }
-}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--purple:#8b35ff;--blue:#00c8ff;--pink:#ff267e;--gold:#d4af37;--bg:#070711}
+html,body{min-height:100%;margin:0}
+body{font-family:Arial,sans-serif;background:var(--bg);color:#fff;overflow-x:hidden}
+button,input,textarea{font:inherit}
+body::before{content:"";position:fixed;inset:-30%;z-index:-3;background:radial-gradient(circle at 20% 25%,#7900ff55,transparent 35%),radial-gradient(circle at 80% 30%,#005dff44,transparent 35%),radial-gradient(circle at 50% 85%,#ff005522,transparent 35%);filter:blur(35px);animation:backgroundMove 13s ease-in-out infinite alternate}
+body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background-image:linear-gradient(#ffffff09 1px,transparent 1px),linear-gradient(90deg,#ffffff09 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 90%)}
+@keyframes backgroundMove{0%{transform:translate(-3%,0) rotate(0)}100%{transform:translate(3%,3%) rotate(8deg)}}
+.orb{position:fixed;width:180px;height:180px;border-radius:50%;filter:blur(75px);opacity:.18;pointer-events:none;z-index:-1;animation:floatOrb 10s ease-in-out infinite alternate}
+.orb.one{background:#8b35ff;top:15%;left:-90px}
+.orb.two{background:#00c8ff;bottom:10%;right:-90px;animation-delay:-4s}
+@keyframes floatOrb{to{transform:translate(80px,100px) scale(1.5)}}
 
 /* INTRO */
-
-#intro {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  background: #050505;
-  color: #f5d58a;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  transition: opacity .8s, visibility .8s;
-}
-
-#intro.hide {
-  opacity: 0;
-  visibility: hidden;
-}
-
-.scene {
-  width: 100%;
-  height: 100%;
-  display: grid;
-  place-items: center;
-  background: radial-gradient(ellipse,#292015,#100e0b 40%,#030303 78%);
-  position: relative;
-}
-
-.scene::before {
-  content: "";
-  position: absolute;
-  inset: -40%;
-  background: linear-gradient(
-    105deg,
-    transparent 43%,
-    #f6d78a22 49%,
-    #fff4c255 50%,
-    transparent 57%
-  );
-  transform: translateX(-100%);
-  animation: beam 5s ease-in-out infinite;
-}
-
-.content {
-  text-align: center;
-  z-index: 1;
-  padding: 24px;
-  animation: arrive 1.5s ease-out both;
-}
-
-.mark {
-  font-size: clamp(76px,16vw,190px);
-  font-weight: 900;
-  letter-spacing: .06em;
-  line-height: 1;
-  color: #f4d58c;
-  text-shadow: 0 0 12px #e4ae4c99,0 0 45px #d99b35aa;
-  animation: glow 2.5s infinite alternate;
-}
-
-.mark span { color: #fff2cb; }
-
-.rule {
-  height: 2px;
-  width: min(440px,70vw);
-  margin: 22px auto;
-  background: linear-gradient(90deg,transparent,#f6d58a,transparent);
-  animation: expand 1.7s .6s both;
-}
-
-.studio {
-  font-size: clamp(18px,3.5vw,34px);
-  letter-spacing: .55em;
-  margin-left: .55em;
-  color: #fff4d7;
-}
-
-.tag {
-  font-size: clamp(11px,1.8vw,17px);
-  letter-spacing: .28em;
-  margin-top: 35px;
-  color: #c9a96c;
-}
-
-@keyframes beam {
-  0%,10% { transform: translateX(-100%); }
-  65%,100% { transform: translateX(100%); }
-}
-
-@keyframes arrive {
-  from { opacity:0; transform:scale(.78); filter:blur(12px); }
-  to { opacity:1; transform:scale(1); filter:blur(0); }
-}
-
-@keyframes expand {
-  from { transform:scaleX(0); }
-  to { transform:scaleX(1); }
-}
-
-@keyframes glow {
-  from { filter:brightness(.85); }
-  to { filter:brightness(1.25); }
-}
-
-/* HEADER */
-
-header {
-  max-width: 1100px;
-  margin: auto;
-  padding: 27px 17px 12px;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.brand-icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
-  display: grid;
-  place-items: center;
-  font-size: 25px;
-  background: linear-gradient(135deg,#8b35ff,#005dff);
-  box-shadow: 0 0 25px #8035ff77;
-}
-
-header h1 {
-  font-size: 25px;
-  margin: 0;
-  letter-spacing: 1px;
-  text-shadow: 0 0 15px #8b35ff;
-}
-
-header p {
-  color: #aaa;
-  font-size: 13px;
-  margin: 7px 0 20px;
-}
-
-.studio-label {
-  color: #c28cff;
-  font-size: 10px;
-  font-weight: bold;
-  letter-spacing: 3px;
-  margin-bottom: 5px;
-}
-
-/* SEARCH */
-
-.top {
-  display: flex;
-  gap: 10px;
-}
-
-.top input {
-  flex: 1;
-  min-width: 0;
-  padding: 14px;
-  border: 1px solid #7343bc;
-  border-radius: 14px;
-  background: #111126dd;
-  color: white;
-  outline: none;
-  font-size: 14px;
-  transition: .3s;
-}
-
-.top input:focus {
-  border-color: var(--blue);
-  box-shadow: 0 0 18px #00c8ff55;
-}
-
-.top input::placeholder {
-  color: #888;
-}
-
-/* LIQUID BUTTONS */
-
-.btn, .play {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  border: none;
-  cursor: pointer;
-  font-weight: 900;
-  transition: transform .25s,box-shadow .3s,filter .3s;
-}
-
-.btn {
-  padding: 13px 18px;
-  border-radius: 13px;
-  background: linear-gradient(120deg,#742cff,#00aaff);
-  color: white;
-  box-shadow: 0 5px 20px #662aff55;
-}
-
-.btn.gold {
-  background: linear-gradient(120deg,#f7d56c,#c08b16);
-  color: #15100a;
-  box-shadow: 0 5px 20px #d4af3755;
-}
-
-.btn:hover, .play:hover {
-  transform: translateY(-3px) scale(1.025);
-  filter: brightness(1.2);
-}
-
-.btn:active, .play:active {
-  transform: scale(.93);
-}
-
-/* LIQUID SHINE */
-
-.btn::before, .play::before {
-  content: "";
-  position: absolute;
-  width: 40%;
-  height: 300%;
-  top: -100%;
-  left: -70%;
-  transform: rotate(25deg);
-  background: linear-gradient(
-    90deg,
-    transparent,
-    #ffffff66,
-    transparent
-  );
-  transition: left .65s ease;
-  z-index: -1;
-}
-
-.btn:hover::before, .play:hover::before {
-  left: 140%;
-}
-
-/* RIPPLE */
-
-.ripple {
-  position: absolute;
-  border-radius: 50%;
-  background: #ffffff70;
-  transform: scale(0);
-  animation: ripple .65s linear;
-  pointer-events: none;
-}
-
-@keyframes ripple {
-  to {
-    transform: scale(4);
-    opacity: 0;
-  }
-}
-
-/* SECTION */
-
-.section-title {
-  max-width: 1100px;
-  margin: 25px auto 12px;
-  padding: 0 17px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.section-title h2 {
-  margin: 0;
-  font-size: 19px;
-}
-
-.game-count {
-  color: #a985ff;
-  font-size: 12px;
-}
-
-/* GAME GRID */
-
-.grid {
-  max-width: 1100px;
-  margin: auto;
-  padding: 8px 17px 50px;
-  display: grid;
-  grid-template-columns: repeat(2,minmax(0,1fr));
-  gap: 15px;
-}
-
-.card {
-  position: relative;
-  min-width: 0;
-  padding: 16px;
-  border-radius: 19px;
-  background: linear-gradient(145deg,#17172d,#0b0b17);
-  border: 1px solid #6335a966;
-  box-shadow: 0 8px 25px #0008;
-  overflow: hidden;
-  transition: transform .35s,border-color .35s,box-shadow .35s;
-  animation: cardIn .5s ease both;
-}
-
-.card::before {
-  content: "";
-  position: absolute;
-  width: 150px;
-  height: 150px;
-  background: #7935ff;
-  filter: blur(75px);
-  opacity: .13;
-  top: -70px;
-  right: -60px;
-  pointer-events: none;
-}
-
-.card:hover {
-  transform: translateY(-6px);
-  border-color: #9b55ff;
-  box-shadow: 0 12px 30px #702dff33;
-}
-
-@keyframes cardIn {
-  from { opacity:0; transform:translateY(15px); }
-  to { opacity:1; transform:translateY(0); }
-}
-
-.game-icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
-  background: linear-gradient(135deg,#762cff,#007dff);
-  display: grid;
-  place-items: center;
-  font-size: 24px;
-  margin-bottom: 13px;
-  box-shadow: 0 0 18px #7835ff66;
-}
-
-.card h3 {
-  margin: 0 0 5px;
-  font-size: 17px;
-  overflow-wrap: anywhere;
-}
-
-.card small {
-  color: #b18bff;
-  font-size: 11px;
-}
-
-.card p {
-  font-size: 12px;
-  line-height: 1.5;
-  color: #bbb;
-  min-height: 38px;
-  overflow-wrap: anywhere;
-}
-
-.play {
-  width: 100%;
-  margin-top: 9px;
-  background: linear-gradient(110deg,#8b35ff,#006dff);
-  color: white;
-  padding: 12px;
-  border-radius: 12px;
-  font-size: 14px;
-  box-shadow: 0 5px 18px #6025ff55;
-}
-
-.del {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  background: #ff285522;
-  border: 1px solid #ff285555;
-  color: #ff6b91;
-  width: 27px;
-  height: 27px;
-  border-radius: 8px;
-  cursor: pointer;
-}
-
-.del:active {
-  transform: scale(.85);
-}
-
-/* EMPTY STATE */
-
-.empty {
-  max-width: 600px;
-  margin: 30px auto;
-  padding: 35px 20px;
-  text-align: center;
-  border: 1px dashed #7845bb;
-  background: #111126aa;
-  border-radius: 20px;
-}
-
-.empty-icon {
-  font-size: 48px;
-  margin-bottom: 10px;
-}
-
-.empty h2 {
-  margin: 0;
-}
-
-.empty p {
-  color: #aaa;
-  font-size: 13px;
-}
-
-/* MODAL */
-
-.modal {
-  position: fixed;
-  inset: 0;
-  background: #000c;
-  backdrop-filter: blur(12px);
-  display: none;
-  place-items: center;
-  z-index: 50;
-  padding: 15px;
-}
-
-.modal.open {
-  display: grid;
-}
-
-.box {
-  width: 100%;
-  max-width: 520px;
-  max-height: 90vh;
-  overflow-y: auto;
-  background: linear-gradient(145deg,#1b1b30,#090914);
-  border: 1px solid #8246e8;
-  box-shadow: 0 0 40px #7133ff33;
-  border-radius: 20px;
-  padding: 20px;
-  animation: arrive .35s ease;
-}
-
-.box h2 {
-  margin: 0 0 15px;
-}
-
-.box label {
-  display: block;
-  font-size: 12px;
-  color: #b9a1e8;
-  margin-top: 13px;
-}
-
-.box input, .box textarea {
-  width: 100%;
-  margin-top: 6px;
-  padding: 13px;
-  border-radius: 11px;
-  border: 1px solid #49336b;
-  background: #090914;
-  color: white;
-  outline: none;
-  font-size: 14px;
-}
-
-.box input:focus, .box textarea:focus {
-  border-color: var(--blue);
-  box-shadow: 0 0 12px #00c8ff33;
-}
-
-.box textarea {
-  min-height: 110px;
-  resize: vertical;
-}
-
-.row {
-  display: flex;
-  gap: 10px;
-  margin-top: 18px;
-}
-
-.row button {
-  flex: 1;
-}
-
-/* GAME PLAYER */
-
-#player {
-  position: fixed;
-  inset: 0;
-  background: #050509;
-  z-index: 60;
-  display: none;
-  flex-direction: column;
-}
-
-#player.open {
-  display: flex;
-}
-
-#playerBar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  padding: 12px;
-  background: #11111f;
-  border-bottom: 1px solid #6636ad;
-}
-
-#playingTitle {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-size: 14px;
-}
-
-#gameFrame {
-  flex: 1;
-  border: none;
-  background: white;
-  width: 100%;
-}
+#intro{position:fixed;inset:0;z-index:100;background:#050505;color:#f5d58a;display:grid;place-items:center;overflow:hidden;transition:opacity .8s,visibility .8s}
+#intro.hide{opacity:0;visibility:hidden;pointer-events:none}
+.scene{width:100%;height:100%;display:grid;place-items:center;background:radial-gradient(ellipse,#292015,#100e0b 40%,#030303 78%);position:relative}
+.scene::before{content:"";position:absolute;inset:-40%;background:linear-gradient(105deg,transparent 43%,#f6d78a22 49%,#fff4c255 50%,transparent 57%);transform:translateX(-100%);animation:beam 5s ease-in-out infinite}
+.content{text-align:center;z-index:1;padding:24px;animation:arrive 1.5s ease-out both}
+.mark{font-size:clamp(76px,16vw,190px);font-weight:900;letter-spacing:.06em;line-height:1;color:#f4d58c;text-shadow:0 0 12px #e4ae4c99,0 0 45px #d99b35aa;animation:glow 2.5s infinite alternate}
+.mark span{color:#fff2cb}
+.rule{height:2px;width:min(440px,70vw);margin:22px auto;background:linear-gradient(90deg,transparent,#f6d58a,transparent);animation:expand 1.7s .6s both}
+.studio{font-size:clamp(18px,3.5vw,34px);letter-spacing:.55em;margin-left:.55em;color:#fff4d7}
+.tag{font-size:clamp(11px,1.8vw,17px);letter-spacing:.28em;margin-top:35px;color:#c9a96c}
+@keyframes beam{0%,10%{transform:translateX(-100%)}65%,100%{transform:translateX(100%)}}
+@keyframes arrive{from{opacity:0;transform:scale(.78);filter:blur(12px)}to{opacity:1;transform:scale(1);filter:blur(0)}}
+@keyframes expand{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes glow{from{filter:brightness(.85)}to{filter:brightness(1.25)}}
+
+/* HEADER AND SEARCH */
+header{max-width:1100px;margin:auto;padding:27px 17px 12px}
+.studio-label{color:#c28cff;font-size:10px;font-weight:bold;letter-spacing:3px;margin-bottom:5px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-icon{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:25px;background:linear-gradient(135deg,#8b35ff,#005dff);box-shadow:0 0 25px #8035ff77}
+header h1{font-size:25px;margin:0;letter-spacing:1px;text-shadow:0 0 15px #8b35ff}
+header p{color:#aaa;font-size:13px;margin:7px 0 20px}
+.top{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap}
+.top input{flex:1 1 220px;min-width:0;padding:14px;border:1px solid #7343bc;border-radius:14px;background:#111126dd;color:#fff;outline:none;font-size:14px;transition:.3s}
+.top input:focus{border-color:var(--blue);box-shadow:0 0 18px #00c8ff55}
+.top input::placeholder{color:#888}
+
+/* BUTTONS */
+.btn,.play{position:relative;isolation:isolate;overflow:hidden;border:0;cursor:pointer;font-weight:900;transition:transform .25s,box-shadow .3s,filter .3s}
+.btn{padding:13px 18px;border-radius:13px;background:linear-gradient(120deg,#742cff,#00aaff);color:#fff;box-shadow:0 5px 20px #662aff55;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+.btn.gold{background:linear-gradient(120deg,#f7d56c,#c08b16);color:#15100a;box-shadow:0 5px 20px #d4af3755}
+.btn.whatsapp{background:linear-gradient(120deg,#16c85a,#078b42);color:#fff;box-shadow:0 5px 20px #16c85a44}
+.btn:hover,.play:hover{transform:translateY(-3px) scale(1.025);filter:brightness(1.2)}
+.btn:active,.play:active{transform:scale(.93)}
+.btn::before,.play::before{content:"";position:absolute;width:40%;height:300%;top:-100%;left:-70%;transform:rotate(25deg);background:linear-gradient(90deg,transparent,#ffffff66,transparent);transition:left .65s ease;z-index:-1}
+.btn:hover::before,.play:hover::before{left:140%}
+.ripple{position:absolute;border-radius:50%;background:#ffffff70;transform:scale(0);animation:ripple .65s linear;pointer-events:none}
+@keyframes ripple{to{transform:scale(4);opacity:0}}
+
+/* GAME COLLECTION */
+.section-title{max-width:1100px;margin:25px auto 12px;padding:0 17px;display:flex;align-items:center;justify-content:space-between}
+.section-title h2{margin:0;font-size:19px}
+.game-count{color:#a985ff;font-size:12px}
+.grid{max-width:1100px;margin:auto;padding:8px 17px 50px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.card{position:relative;min-width:0;padding:16px;border-radius:19px;background:linear-gradient(145deg,#17172d,#0b0b17);border:1px solid #6335a966;box-shadow:0 8px 25px #0008;overflow:hidden;transition:transform .35s,border-color .35s,box-shadow .35s;animation:cardIn .5s ease both}
+.card::before{content:"";position:absolute;width:150px;height:150px;background:#7935ff;filter:blur(75px);opacity:.13;top:-70px;right:-60px;pointer-events:none}
+.card:hover{transform:translateY(-6px);border-color:#9b55ff;box-shadow:0 12px 30px #702dff33}
+@keyframes cardIn{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+.game-icon{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#762cff,#007dff);display:grid;place-items:center;font-size:24px;margin-bottom:13px;box-shadow:0 0 18px #7835ff66}
+.card h3{margin:0 0 5px;font-size:17px;overflow-wrap:anywhere}
+.card small{color:#b18bff;font-size:11px}
+.card p{font-size:12px;line-height:1.5;color:#bbb;min-height:38px;overflow-wrap:anywhere}
+.play{width:100%;margin-top:9px;background:linear-gradient(110deg,#8b35ff,#006dff);color:#fff;padding:12px;border-radius:12px;font-size:14px;box-shadow:0 5px 18px #6025ff55}
+.empty{max-width:600px;margin:30px auto;padding:35px 20px;text-align:center;border:1px dashed #7845bb;background:#111126aa;border-radius:20px}
+.empty-icon{font-size:48px;margin-bottom:10px}
+.empty h2{margin:0}
+.empty p{color:#aaa;font-size:13px}
+
+/* PUBLISH MODAL */
+.modal{position:fixed;inset:0;background:#000c;backdrop-filter:blur(12px);display:none;place-items:center;z-index:50;padding:15px}
+.modal.open{display:grid}
+.box{width:100%;max-width:520px;max-height:90vh;overflow-y:auto;background:linear-gradient(145deg,#1b1b30,#090914);border:1px solid #8246e8;box-shadow:0 0 40px #7133ff33;border-radius:20px;padding:20px;animation:arrive .35s ease}
+.box h2{margin:0 0 15px}
+.box label{display:block;font-size:12px;color:#b9a1e8;margin-top:13px}
+.box input,.box textarea{width:100%;margin-top:6px;padding:13px;border-radius:11px;border:1px solid #49336b;background:#090914;color:#fff;outline:none;font-size:14px}
+.box input:focus,.box textarea:focus{border-color:var(--blue);box-shadow:0 0 12px #00c8ff33}
+.box textarea{min-height:110px;resize:vertical}
+.row{display:flex;gap:10px;margin-top:18px}
+.row button{flex:1}
+
+/* GAME PLAYER — DARK BEFORE GAME LOADS */
+#player{position:fixed;inset:0;background:#050509;z-index:60;display:none;flex-direction:column}
+#player.open{display:flex}
+#playerBar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;background:#11111f;border-bottom:1px solid #6636ad;min-height:62px}
+#playingTitle{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+.player-stage{position:relative;flex:1;min-height:0;overflow:hidden;background:#050509}
+#gameFrame{position:absolute;inset:0;display:block;width:100%;height:100%;border:0;background:#050509;opacity:0;transition:opacity .45s ease}
+#gameFrame.loaded{opacity:1}
+
+/* BRAVO2 LOADING OVERLAY */
+#gameLoader{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:25px;background:radial-gradient(ellipse at 50% 42%,#28104e 0%,#100b22 38%,#050509 78%);overflow:hidden;transition:opacity .55s ease,visibility .55s ease}
+#gameLoader::before{content:"";position:absolute;width:65vw;height:65vw;max-width:500px;max-height:500px;border:1px solid #9b55ff22;border-radius:50%;box-shadow:0 0 70px #7133ff18,inset 0 0 70px #7133ff12;animation:loaderOrbit 12s linear infinite}
+#gameLoader::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 35%,#ffffff09 50%,transparent 65%);transform:translateX(-100%);animation:loaderSweep 3.5s ease-in-out infinite}
+#gameLoader.hide{opacity:0;visibility:hidden;pointer-events:none}
+.loader-content{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;width:100%}
+.loader-logo{font-size:clamp(48px,12vw,86px);font-weight:1000;letter-spacing:3px;color:#f4d58c;text-shadow:0 0 12px #e4ae4c,0 0 35px #8b35ff,0 0 65px #8b35ff;animation:logoPulse 1.8s ease-in-out infinite alternate}
+.loader-logo span{color:#fff}
+.loader-studio{margin-top:5px;color:#d5b8ff;letter-spacing:8px;font-size:12px;font-weight:bold}
+.loader-orbit{width:68px;height:68px;margin:30px 0 24px;border:3px solid #ffffff16;border-top-color:#8b35ff;border-right-color:#00c8ff;border-radius:50%;animation:loaderSpin 1s linear infinite;box-shadow:0 0 25px #8b35ff44}
+.loader-status{color:#c9b5ec;font-size:13px;margin-bottom:13px;text-align:center;min-height:16px}
+.loader-progress{width:min(310px,85%);height:8px;border-radius:20px;background:#ffffff16;overflow:hidden;box-shadow:inset 0 0 8px #000}
+#loaderBar{width:0%;height:100%;border-radius:20px;background:linear-gradient(90deg,#8b35ff,#00c8ff,#ff267e);box-shadow:0 0 15px #8b35ff;transition:width .3s ease}
+#loaderPercent{margin-top:12px;color:#fff;font-size:13px;font-weight:bold;font-variant-numeric:tabular-nums}
+.loader-tagline{margin-top:30px;font-size:10px;color:#796b91;letter-spacing:3px;text-align:center}
+@keyframes loaderSpin{to{transform:rotate(360deg)}}
+@keyframes logoPulse{from{transform:scale(.97);filter:brightness(.85)}to{transform:scale(1.035);filter:brightness(1.3)}}
+@keyframes loaderOrbit{to{transform:rotate(360deg) scale(1.04)}}
+@keyframes loaderSweep{0%,15%{transform:translateX(-100%)}70%,100%{transform:translateX(100%)}}
 
 /* FOOTER */
+footer{text-align:center;padding:20px;border-top:1px solid #ffffff15;color:#777;font-size:11px;letter-spacing:1px}
+footer strong{color:#b68aff}
 
-footer {
-  text-align: center;
-  padding: 20px;
-  border-top: 1px solid #ffffff15;
-  color: #777;
-  font-size: 11px;
-  letter-spacing: 1px;
+@media(max-width:600px){
+  header{padding-top:22px}
+  header h1{font-size:22px}
+  .grid{gap:10px;padding-left:12px;padding-right:12px}
+  .card{padding:13px}
+  .card h3{font-size:15px}
+  .top{gap:7px}
+  .top input{flex:1 1 100%;padding:12px 10px}
+  .top .btn{flex:1 1 calc(50% - 7px);padding:12px 9px;font-size:12px}
+  #playerBar{padding:10px}
+  #playerBar .btn{padding:11px 13px;font-size:12px}
 }
-
-footer strong {
-  color: #b68aff;
+@media(max-width:350px){.grid{grid-template-columns:1fr}.loader-tagline{letter-spacing:2px}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
-
-/* MOBILE */
-
-@media(max-width: 600px) {
-  header h1 { font-size: 22px; }
-  .grid { gap: 10px; padding-left: 12px; padding-right: 12px; }
-  .card { padding: 13px; }
-  .card h3 { font-size: 15px; }
-  .top { gap: 7px; }
-  .top input { padding: 12px 9px; }
-  .top .btn { padding: 11px; font-size: 12px; }
-}
-
-@media(max-width: 350px) {
-  .grid { grid-template-columns: 1fr; }
-}
-
 </style>
 </head>
 
 <body>
-
 <div class="orb one"></div>
 <div class="orb two"></div>
 
-<!-- INTRO -->
-
+<!-- BRAVO2 INTRO -->
 <div id="intro">
   <div class="scene">
     <div class="content">
@@ -670,32 +161,22 @@ footer strong {
 </div>
 
 <!-- HEADER -->
-
 <header>
   <div class="studio-label">WELCOME TO THE FUTURE OF GAMING</div>
-
   <div class="brand">
     <div class="brand-icon">🎮</div>
     <h1>BRAVO2 STUDIOS</h1>
   </div>
-
   <p>Discover games. Create games. Play without limits.</p>
 
   <div class="top">
-    <input
-      id="search"
-      placeholder="🔍 Search games or creators..."
-      oninput="render()"
-    >
-
-    <button class="btn" onclick="openAdd()">
-      + Add Game
-    </button>
+    <input id="search" type="search" placeholder="🔍 Search games or creators..." oninput="render()" aria-label="Search games or creators">
+    <button class="btn" type="button" onclick="openAdd()">＋ Add Game</button>
+    <a class="btn whatsapp" href="https://wa.me/256757040535" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
   </div>
 </header>
 
-<!-- GAME SECTION -->
-
+<!-- GAME COLLECTION -->
 <div class="section-title">
   <h2>🔥 Game Collection</h2>
   <span class="game-count" id="gameCount">0 GAMES</span>
@@ -705,72 +186,69 @@ footer strong {
   <div class="empty-icon">🎮</div>
   <h2>No games yet</h2>
   <p>Be the first creator to publish a game!</p>
-
-  <button class="btn gold" onclick="openAdd()">
-    + Add Your First Game
-  </button>
+  <button class="btn gold" type="button" onclick="openAdd()">＋ Add Your First Game</button>
 </div>
 
 <div class="grid" id="grid"></div>
 
-<!-- ADD GAME MODAL -->
-
-<div class="modal" id="addModal">
+<!-- PUBLISH GAME MODAL -->
+<div class="modal" id="addModal" role="dialog" aria-modal="true" aria-labelledby="publishHeading">
   <div class="box">
+    <h2 id="publishHeading">🚀 Publish Your Game</h2>
 
-    <h2>🚀 Publish Your Game</h2>
+    <label for="gTitle">Game title *</label>
+    <input id="gTitle" maxlength="70" placeholder="e.g. Kampala Racing">
 
-    <label>Game title *</label>
-    <input id="gTitle" placeholder="e.g. Kampala Racing">
+    <label for="gName">Your name</label>
+    <input id="gName" maxlength="50" placeholder="e.g. Bravo">
 
-    <label>Your name</label>
-    <input id="gName" placeholder="e.g. Bravo">
+    <label for="gDesc">Short description</label>
+    <input id="gDesc" maxlength="180" placeholder="Describe your game">
 
-    <label>Short description</label>
-    <input id="gDesc" placeholder="Describe your game">
+    <label for="gLink">Game link (HTTPS)</label>
+    <input id="gLink" type="url" inputmode="url" placeholder="https://example.com/game">
 
-    <label>Game link (HTTPS)</label>
-    <input id="gLink" placeholder="https://example.com/game">
-
-    <label>OR paste your complete HTML game code</label>
-    <textarea id="gCode" placeholder="<!DOCTYPE html>
-<html>
-...
-</html>"></textarea>
+    <label for="gCode">OR paste your complete HTML game code</label>
+    <textarea id="gCode" spellcheck="false" placeholder="&lt;!DOCTYPE html&gt;&#10;&lt;html&gt;&#10;...&#10;&lt;/html&gt;"></textarea>
 
     <div class="row">
-      <button class="btn gold" onclick="publishGame()">
-        🚀 Publish
-      </button>
-
-      <button class="btn" onclick="closeAdd()">
-        Cancel
-      </button>
+      <button class="btn gold" type="button" onclick="publishGame()">🚀 Publish</button>
+      <button class="btn" type="button" onclick="closeAdd()">Cancel</button>
     </div>
-
   </div>
 </div>
 
-<!-- PLAYER -->
-
-<div id="player">
-
+<!-- GAME PLAYER -->
+<div id="player" aria-label="Game player">
   <div id="playerBar">
-    <b id="playingTitle">Playing Game</b>
-
-    <button class="btn gold" onclick="closePlayer()">
-      ✕ Close
-    </button>
+    <b id="playingTitle">🎮 Playing Game</b>
+    <button class="btn gold" type="button" onclick="closePlayer()">✕ Close</button>
   </div>
 
-  <iframe
-    id="gameFrame"
-    title="Game player"
-    allow="fullscreen; autoplay"
-    allowfullscreen
-    sandbox="allow-scripts allow-forms allow-pointer-lock">
-  </iframe>
+  <div class="player-stage">
+    <!-- Dark BRAVO2 loading screen stays over the game until its frame loads -->
+    <div id="gameLoader">
+      <div class="loader-content">
+        <div class="loader-logo">BRAVO<span>2</span></div>
+        <div class="loader-studio">STUDIOS</div>
+        <div class="loader-orbit"></div>
+        <div class="loader-status" id="loaderStatus">Preparing your game...</div>
+        <div class="loader-progress" role="progressbar" aria-label="Game loading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="loaderBar"></div>
+        </div>
+        <div id="loaderPercent">0%</div>
+        <div class="loader-tagline">DREAM IT. CREATE IT. OWN IT.</div>
+      </div>
+    </div>
 
+    <iframe
+      id="gameFrame"
+      title="Game player"
+      allow="fullscreen; autoplay"
+      allowfullscreen
+      sandbox="allow-scripts allow-forms allow-pointer-lock">
+    </iframe>
+  </div>
 </div>
 
 <footer>
@@ -780,90 +258,73 @@ footer strong {
 </footer>
 
 <script>
-
-/* DATABASE */
+/* LOCAL GAME COLLECTION
+   Games are stored in this browser on this device.
+   A shared online database is needed for all visitors to see the same games. */
 
 let custom = [];
 
 try {
-  custom = JSON.parse(
-    localStorage.getItem('bravo2_games') || '[]'
-  );
-
-  if (!Array.isArray(custom)) custom = [];
-
-} catch(e) {
+  const storedGames = JSON.parse(localStorage.getItem('bravo2_games') || '[]');
+  custom = Array.isArray(storedGames) ? storedGames.filter(game =>
+    game && typeof game.title === 'string' &&
+    typeof game.by === 'string' &&
+    typeof game.desc === 'string' &&
+    (typeof game.link === 'string' || typeof game.code === 'string')
+  ) : [];
+} catch (error) {
   custom = [];
 }
 
 function saveGames() {
   try {
-    localStorage.setItem(
-      'bravo2_games',
-      JSON.stringify(custom)
-    );
-  } catch(e) {
-    alert('Storage is full. Please remove some games.');
+    localStorage.setItem('bravo2_games', JSON.stringify(custom));
+    return true;
+  } catch (error) {
+    alert('Your browser storage is full. This game could not be saved.');
+    return false;
   }
 }
 
-/* RENDER GAMES */
-
+/* RENDER GAME CARDS — NO DELETE CONTROLS */
 function render() {
-
-  const q = document.getElementById('search')
-    .value.toLowerCase().trim();
-
+  const searchInput = document.getElementById('search');
+  const q = searchInput.value.toLowerCase().trim();
   const grid = document.getElementById('grid');
   const empty = document.getElementById('emptyBox');
 
-  grid.innerHTML = '';
+  grid.replaceChildren();
 
-  const list = custom
-    .map((game,index) => ({game,index}))
-    .filter(({game}) =>
-      (game.title + ' ' + game.by + ' ' + game.desc)
-      .toLowerCase().includes(q)
-    );
+  const list = custom.filter(game =>
+    (game.title + ' ' + game.by + ' ' + game.desc).toLowerCase().includes(q)
+  );
 
   document.getElementById('gameCount').textContent =
     custom.length + (custom.length === 1 ? ' GAME' : ' GAMES');
 
   if (list.length === 0) {
-
     empty.style.display = 'block';
 
     if (custom.length > 0 && q) {
       empty.querySelector('h2').textContent = 'No games found';
-      empty.querySelector('p').textContent =
-        'Try another search.';
+      empty.querySelector('p').textContent = 'Try another search.';
       empty.querySelector('button').style.display = 'none';
     } else {
       empty.querySelector('h2').textContent = 'No games yet';
-      empty.querySelector('p').textContent =
-        'Be the first creator to publish a game!';
-      empty.querySelector('button').style.display = 'inline-block';
+      empty.querySelector('p').textContent = 'Be the first creator to publish a game!';
+      empty.querySelector('button').style.display = 'inline-flex';
     }
 
     grid.style.display = 'none';
-
-  } else {
-
-    empty.style.display = 'none';
-    grid.style.display = 'grid';
-
+    return;
   }
 
-  list.forEach(({game,index}) => {
+  empty.style.display = 'none';
+  grid.style.display = 'grid';
 
-    const card = document.createElement('div');
+  list.forEach(game => {
+    const card = document.createElement('article');
     card.className = 'card';
-
-    const del = document.createElement('button');
-    del.className = 'del';
-    del.textContent = '✕';
-    del.title = 'Delete game';
-    del.onclick = () => deleteGame(index);
 
     const icon = document.createElement('div');
     icon.className = 'game-icon';
@@ -880,21 +341,19 @@ function render() {
 
     const play = document.createElement('button');
     play.className = 'play';
+    play.type = 'button';
     play.textContent = '▶ PLAY NOW';
-    play.onclick = () => playGame(index);
+    play.addEventListener('click', () => playGame(game.id));
 
-    card.append(del,icon,title,author,desc,play);
-
+    card.append(icon, title, author, desc, play);
     grid.appendChild(card);
-
   });
-
 }
 
 /* ADD GAME */
-
 function openAdd() {
   document.getElementById('addModal').classList.add('open');
+  setTimeout(() => document.getElementById('gTitle').focus(), 50);
 }
 
 function closeAdd() {
@@ -902,7 +361,6 @@ function closeAdd() {
 }
 
 function publishGame() {
-
   const t = document.getElementById('gTitle').value.trim();
   const n = document.getElementById('gName').value.trim() || 'Anonymous';
   const d = document.getElementById('gDesc').value.trim() || 'No description';
@@ -911,6 +369,7 @@ function publishGame() {
 
   if (!t) {
     alert('Please enter a game title.');
+    document.getElementById('gTitle').focus();
     return;
   }
 
@@ -922,163 +381,21 @@ function publishGame() {
   if (l) {
     try {
       const url = new URL(l);
-
       if (url.protocol !== 'https:') {
         alert('Please use a secure HTTPS game link.');
         return;
       }
-
-    } catch(e) {
+    } catch (error) {
       alert('Please enter a valid game link.');
       return;
     }
   }
 
-  custom.push({
-    id: Date.now() + Math.random(),
+  const newGame = {
+    id: (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + Math.random(),
     title: t,
     by: n,
     desc: d,
     link: l,
     code: c
-  });
-
-  saveGames();
-
-  closeAdd();
-  render();
-
-  [
-    'gTitle',
-    'gName',
-    'gDesc',
-    'gLink',
-    'gCode'
-  ].forEach(id => {
-    document.getElementById(id).value = '';
-  });
-
-  alert('🎉 GAME PUBLISHED SUCCESSFULLY!');
-
-}
-
-/* DELETE GAME */
-
-function deleteGame(index) {
-
-  if (confirm('Are you sure you want to delete this game?')) {
-
-    custom.splice(index,1);
-
-    saveGames();
-    render();
-
-  }
-
-}
-
-/* PLAY GAME */
-
-function playGame(index) {
-
-  const game = custom[index];
-
-  if (!game) return;
-
-  document.getElementById('playingTitle').textContent =
-    '🎮 Playing: ' + game.title;
-
-  const frame = document.getElementById('gameFrame');
-
-  frame.removeAttribute('src');
-  frame.removeAttribute('srcdoc');
-
-  if (game.link) {
-    frame.src = game.link;
-  } else {
-    frame.srcdoc = game.code;
-  }
-
-  document.getElementById('player').classList.add('open');
-
-}
-
-/* CLOSE PLAYER */
-
-function closePlayer() {
-
-  const frame = document.getElementById('gameFrame');
-
-  document.getElementById('player').classList.remove('open');
-
-  frame.removeAttribute('srcdoc');
-  frame.src = 'about:blank';
-
-}
-
-/* LIQUID BUTTON RIPPLE */
-
-document.addEventListener('click', function(e) {
-
-  const button = e.target.closest('.btn, .play');
-
-  if (!button) return;
-
-  const rect = button.getBoundingClientRect();
-
-  const ripple = document.createElement('span');
-
-  ripple.className = 'ripple';
-
-  const size = Math.max(rect.width,rect.height);
-
-  ripple.style.width = size + 'px';
-  ripple.style.height = size + 'px';
-
-  ripple.style.left =
-    (e.clientX - rect.left - size / 2) + 'px';
-
-  ripple.style.top =
-    (e.clientY - rect.top - size / 2) + 'px';
-
-  button.appendChild(ripple);
-
-  setTimeout(() => ripple.remove(),700);
-
-});
-
-/* CLOSE MODAL OUTSIDE BOX */
-
-document.getElementById('addModal').addEventListener('click',function(e) {
-
-  if (e.target === this) closeAdd();
-
-});
-
-/* ESCAPE KEY */
-
-document.addEventListener('keydown',function(e) {
-
-  if (e.key === 'Escape') {
-    closeAdd();
-    closePlayer();
-  }
-
-});
-
-/* INTRO */
-
-setTimeout(() => {
-
-  document.getElementById('intro').classList.add('hide');
-
-},3000);
-
-/* START */
-
-render();
-
-</script>
-
-</body>
-</html>
+  
