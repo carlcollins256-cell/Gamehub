@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BRAVO2 STUDIOS — Game Hub</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#ffffff;color:#000}
+/* INTRO - YOUR CODE - STAYS SAME */
+#intro{position:fixed;inset:0;z-index:100;background:#050505;color:#f5d58a;display:grid;place-items:center;overflow:hidden;transition:opacity .7s,visibility .7s}
+#intro.hide{opacity:0;visibility:hidden}
+.scene{position:relative;width:100%;height:100%;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 48%,#292015 0%,#100e0b 35%,#030303 78%)}
+.scene:before{content:"";position:absolute;inset:-40%;background:linear-gradient(105deg,transparent 43%,#f6d78a22 49%,#fff4c255 50%,#c58b2b22 51%,transparent 57%);transform:translateX(-100%);animation:beam 5s ease-in-out infinite}
+.content{text-align:center;z-index:1;padding:24px;animation:arrive 1.5s ease-out both}
+.mark{font-size:clamp(76px,16vw,190px);font-weight:900;letter-spacing:.06em;line-height:1;color:#f4d58c;text-shadow:0 0 12px #e4ae4c99,0 0 45px #d99b35aa;animation:glow 2.5s ease-in-out infinite alternate}
+.mark span{color:#fff2cb}
+.rule{height:2px;width:min(440px,70vw);margin:22px auto;background:linear-gradient(90deg,transparent,#f6d58a,transparent);animation:expand 1.7s .6s both}
+.studio{font-size:clamp(18px,3.5vw,34px);letter-spacing:.55em;margin-left:.55em;color:#fff4d7}
+.tag{font-size:clamp(11px,1.8vw,17px);letter-spacing:.28em;margin-top:35px;color:#c9a96c}
+@keyframes beam{0%,10%{transform:translateX(-100%)}65%,100%{transform:translateX(100%)}}
+@keyframes arrive{from{opacity:0;transform:scale(.78);filter:blur(12px)}to{opacity:1;transform:scale(1);filter:blur(0)}}
+@keyframes expand{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes glow{from{filter:brightness(.85)}to{filter:brightness(1.25)}}
+/* HUB - BLACK & WHITE */
+header{padding:22px 16px 8px;max-width:1000px;margin:auto}
+header h1{margin:0;font-size:28px;color:#000}
+header p{margin:6px 0 14px;color:#555;font-size:14px}
+.top{display:flex;gap:10px}
+.top input{flex:1;padding:13px 14px;border:2px solid #000;border-radius:12px;background:#fff;outline:none;font-size:15px;color:#000}
+.top input::placeholder{color:#888}
+.btn{background:#000;color:#fff;border:none;padding:12px 18px;border-radius:12px;font-weight:800;cursor:pointer}
+.btn.gold{background:#D4AF37;color:#000}
+.grid{max-width:1000px;margin:16px auto;padding:0 16px 40px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:600px){.grid{grid-template-columns:1fr 1fr}}
+.card{background:#000;color:#fff;border-radius:18px;padding:16px;box-shadow:0 8px 20px #00000033;position:relative;border:1px solid #000}
+.card h3{margin:0 0 4px;font-size:18px;color:#fff}
+.card small{color:#bbb}
+.card p{font-size:13px;line-height:1.4;color:#ddd;min-height:38px}
+/* PLAY BUTTON = GOLD */
+.play{width:100%;margin-top:10px;background:#D4AF37;color:#000;border:none;padding:11px;border-radius:12px;font-weight:900;cursor:pointer;font-size:15px}
+.del{position:absolute;top:8px;right:10px;background:none;border:none;color:#fff;cursor:pointer;font-size:16px}
+.empty{max-width:1000px;margin:30px auto;text-align:center;padding:40px 20px;background:#fff;border:2px dashed #000;border-radius:18px;color:#000}
+.empty h2{margin:0}
+.empty p{color:#555}
+.note{max-width:1000px;margin:0 auto;padding:0 16px 30px;font-size:12px;color:#888;text-align:center}
+/* MODAL - BLACK & WHITE */
+.modal{position:fixed;inset:0;background:#000a;display:none;place-items:center;z-index:50;padding:16px}
+.modal.open{display:grid}
+.box{background:#fff;color:#000;width:100%;max-width:520px;border-radius:18px;padding:18px;max-height:90vh;overflow:auto;border:2px solid #000}
+.box h2{margin:0 0 12px;color:#000}
+.box label{font-size:12px;color:#555;display:block;margin-top:12px}
+.box input,.box textarea{width:100%;margin-top:6px;padding:12px;border-radius:10px;border:2px solid #000;background:#fff;color:#000;outline:none}
+.box textarea{min-height:90px}
+.row{display:flex;gap:10px;margin-top:16px}
+/* PLAYER */
+#player{position:fixed;inset:0;background:#000;z-index:60;display:none;flex-direction:column}
+#player.open{display:flex}
+#playerBar{display:flex;justify-content:space-between;align-items:center;padding:12px;background:#000;color:#fff;border-bottom:1px solid #333}
+#player iframe{flex:1;border:none;background:white;width:100%}
+</style>
+</head>
+<body>
+
+<!-- INTRO -->
+<div id="intro">
+  <div class="scene">
+    <div class="content">
+      <div class="mark">BRAVO<span>2</span></div>
+      <div class="rule"></div>
+      <div class="studio">STUDIOS</div>
+      <div class="tag">DREAM IT. CREATE IT. OWN IT.</div>
+    </div>
+  </div>
+</div>
+
+<!-- HUB -->
+<header>
+  <h1>🎮 Game Hub</h1>
+  <p>Games made by our group. Browse, play, and add your own.</p>
+  <div class="top">
+    <input id="search" placeholder="Search games or creators..." oninput="render()">
+    <button class="btn" onclick="openAdd()">+ Add game</button>
+  </div>
+</header>
+
+<div id="emptyBox" class="empty">
+  <h2>No games yet 😢</h2>
+  <p>Be the first to add one!</p>
+  <button class="btn gold" onclick="openAdd()" style="padding:14px 22px">+ Add Your First Game</button>
+</div>
+
+<div class="grid" id="grid"></div>
+<p class="note">Games you add are saved on this device only.</p>
+
+<!-- ADD GAME MODAL -->
+<div class="modal" id="addModal">
+  <div class="box">
+    <h2>Add a game</h2>
+    <label>Game title</label>
+    <input id="gTitle" placeholder="e.g. My Cool Game">
+    <label>Your name</label>
+    <input id="gName" placeholder="e.g. Bravo">
+    <label>Short description</label>
+    <input id="gDesc" placeholder="What is it about?">
+    <label>Link to the game (https://...) — or paste its HTML code below</label>
+    <input id="gLink" placeholder="https://...">
+    <textarea id="gCode" placeholder="<html>...single game code...</html>"></textarea>
+    <div class="row">
+      <button class="btn gold" onclick="publishGame()">Publish</button>
+      <button class="btn" onclick="closeAdd()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- PLAYER -->
+<div id="player">
+  <div id="playerBar"><b id="playingTitle">Playing</b><button class="btn gold" onclick="closePlayer()">✕ Close</button></div>
+  <iframe id="gameFrame"></iframe>
+</div>
+
+<script>
+let custom = JSON.parse(localStorage.getItem('bravo2_games')||'[]');
+function render(){
+  let q = document.getElementById('search').value.toLowerCase();
+  let grid = document.getElementById('grid');
+  let empty = document.getElementById('emptyBox');
+  grid.innerHTML='';
+  let list = custom.filter(g=>(g.title+g.by).toLowerCase().includes(q));
+  if(list.length===0){ empty.style.display='block'; grid.style.display='none'; }
+  else{ empty.style.display='none'; grid.style.display='grid'; }
+  list.forEach((g,idx)=>{
+    let div=document.createElement('div'); div.className='card';
+    div.innerHTML=`<button class="del" onclick="deleteGame(${idx})">✕</button>
+    <h3>${g.title}</h3><small>by ${g.by}</small><p>${g.desc}</p>
+    <button class="play" onclick="playGame(${idx})">▶ Play</button>`;
+    grid.appendChild(div);
+  });
+}
+function openAdd(){ document.getElementById('addModal').classList.add('open'); }
+function closeAdd(){ document.getElementById('addModal').classList.remove('open'); }
+function publishGame(){
+  let t=document.getElementById('gTitle').value.trim();
+  let n=document.getElementById('gName').value.trim()||'Anonymous';
+  let d=document.getElementById('gDesc').value.trim()||'No description';
+  let l=document.getElementById('gLink').value.trim();
+  let c=document.getElementById('gCode').value.trim();
+  if(!t){ alert('Please put Game Title'); return; }
+  if(!l && !c){ alert('Put a Link OR paste HTML code'); return; }
+  custom.push({title:t,by:n,desc:d,link:l,code:c});
+  localStorage.setItem('bravo2_games',JSON.stringify(custom));
+  closeAdd(); render();
+  ['gTitle','gName','gDesc','gLink','gCode'].forEach(id=>document.getElementById(id).value='');
+  alert('Published! 🎉');
+}
+function deleteGame(i){ if(confirm('Delete this game?')){ custom.splice(i,1); localStorage.setItem('bravo2_games',JSON.stringify(custom)); render(); } }
+function playGame(idx){
+  let g=custom[idx];
+  document.getElementById('playingTitle').innerText='Playing: '+g.title;
+  let f=document.getElementById('gameFrame');
+  if(g.link){ f.removeAttribute('srcdoc'); f.src=g.link; }
+  else{ f.removeAttribute('src'); f.srcdoc=g.code; }
+  document.getElementById('player').classList.add('open');
+}
+function closePlayer(){ document.getElementById('player').classList.remove('open'); document.getElementById('gameFrame').src='about:blank'; }
+setTimeout(()=>{ document.getElementById('intro').classList.add('hide'); },3000);
+render();
+</script>
+</body>
+</html>
