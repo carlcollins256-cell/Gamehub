@@ -398,4 +398,176 @@ function publishGame() {
     desc: d,
     link: l,
     code: c
+  };
+
+  custom.push(newGame);
+
+  if (!saveGames()) {
+    custom.pop();
+    return;
+  }
+
+  closeAdd();
+  document.getElementById('search').value = '';
+
+  ['gTitle', 'gName', 'gDesc', 'gLink', 'gCode'].forEach(id => {
+    document.getElementById(id).value = '';
+  });
+
+  render();
+  alert('🎉 GAME PUBLISHED SUCCESSFULLY!');
+}
+
+/* BRAVO2 GAME LOADING SYSTEM */
+let loaderInterval = null;
+let loaderTimeout = null;
+let launchToken = 0;
+
+function stopLoaderTimers() {
+  if (loaderInterval) clearInterval(loaderInterval);
+  if (loaderTimeout) clearTimeout(loaderTimeout);
+  loaderInterval = null;
+  loaderTimeout = null;
+}
+
+function updateLoader(percent, message) {
+  const bar = document.getElementById('loaderBar');
+  const number = document.getElementById('loaderPercent');
+  const status = document.getElementById('loaderStatus');
+  const progress = document.querySelector('.loader-progress');
+
+  bar.style.width = percent + '%';
+  number.textContent = percent + '%';
+  status.textContent = message;
+  progress.setAttribute('aria-valuenow', String(percent));
+}
+
+function playGame(gameId) {
+  const game = custom.find(item => item.id === gameId);
+  if (!game) return;
+
+  stopLoaderTimers();
+  const token = ++launchToken;
+  const frame = document.getElementById('gameFrame');
+  const loader = document.getElementById('gameLoader');
+
+  document.getElementById('playingTitle').textContent = '🎮 Playing: ' + game.title;
+
+  frame.onload = null;
+  frame.onerror = null;
+  frame.classList.remove('loaded');
+  loader.classList.remove('hide');
+  frame.removeAttribute('src');
+  frame.removeAttribute('srcdoc');
+
+  updateLoader(0, 'Preparing your game...');
+  document.getElementById('player').classList.add('open');
+
+  let progress = 0;
+  const messages = [
+    'Preparing your game...',
+    'Loading game assets...',
+    'Building your play session...',
+    'Almost ready...'
+  ];
+  let messageIndex = 0;
+
+  loaderInterval = setInterval(() => {
+    if (token !== launchToken) return;
+
+    // This is an animated estimate, not a real network download measurement.
+    if (progress < 92) {
+      progress = Math.min(92, progress + Math.max(1, Math.floor(Math.random() * 5)));
+      updateLoader(progress, messages[messageIndex]);
+
+      if (progress > 25 && messageIndex < 1) messageIndex = 1;
+      if (progress > 55 && messageIndex < 2) messageIndex = 2;
+      if (progress > 80 && messageIndex < 3) messageIndex = 3;
+    }
+  }, 350);
+
+  loaderTimeout = setTimeout(() => {
+    if (token !== launchToken) return;
+    document.getElementById('loaderStatus').textContent =
+      'This game is taking longer than usual. Please wait...';
+  }, 20000);
+
+  frame.onload = () => {
+    if (token !== launchToken) return;
+
+    stopLoaderTimers();
+    updateLoader(100, 'Game ready! Enjoy playing.');
+
+    setTimeout(() => {
+      if (token !== launchToken) return;
+      loader.classList.add('hide');
+      frame.classList.add('loaded');
+    }, 500);
+  };
+
+  if (game.link) {
+    frame.src = game.link;
+  } else {
+    frame.srcdoc = game.code;
+  }
+}
+
+function closePlayer() {
+  launchToken++;
+  stopLoaderTimers();
+
+  const frame = document.getElementById('gameFrame');
+  frame.onload = null;
+  frame.onerror = null;
+  frame.classList.remove('loaded');
+
+  document.getElementById('player').classList.remove('open');
+  document.getElementById('gameLoader').classList.remove('hide');
+
+  updateLoader(0, 'Preparing your game...');
+  frame.removeAttribute('srcdoc');
+  frame.src = 'about:blank';
+}
+
+/* LIQUID BUTTON RIPPLE */
+document.addEventListener('click', event => {
+  const button = event.target.closest('.btn, .play');
+  if (!button) return;
+
+  const rect = button.getBoundingClientRect();
+  const size = Math.max(rect.width, rect.height);
+  const ripple = document.createElement('span');
+
+  ripple.className = 'ripple';
+  ripple.style.width = size + 'px';
+  ripple.style.height = size + 'px';
+  ripple.style.left = (event.clientX - rect.left - size / 2) + 'px';
+  ripple.style.top = (event.clientY - rect.top - size / 2) + 'px';
+
+  button.appendChild(ripple);
+  setTimeout(() => ripple.remove(), 700);
+});
+
+/* CLOSE MODAL WHEN TAPPING OUTSIDE */
+document.getElementById('addModal').addEventListener('click', event => {
+  if (event.target === event.currentTarget) closeAdd();
+});
+
+/* KEYBOARD CONTROLS */
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') {
+    closeAdd();
+    if (document.getElementById('player').classList.contains('open')) closePlayer();
+  }
+});
+
+/* INTRO AND STARTUP */
+window.addEventListener('load', () => {
+  setTimeout(() => document.getElementById('intro').classList.add('hide'), 3000);
+});
+
+render();
+</script>
+</body>
+</html>
   
