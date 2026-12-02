@@ -4,28 +4,26 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080817">
-<meta name="description" content="BRAVO2 STUDIOS Game Hub — discover, publish and play games.">
+<meta name="description" content="BRAVO2 STUDIOS Game Hub">
 <title>BRAVO2 STUDIOS — Game Hub</title>
-
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--purple:#8b35ff;--blue:#00c8ff;--pink:#ff267e;--gold:#d4af37;--bg:#070711}
-html,body{min-height:100%;margin:0}
-body{font-family:Arial,sans-serif;background:var(--bg);color:#fff;overflow-x:hidden}
+html,body{margin:0;min-height:100%;background:var(--bg)}
+body{font-family:Arial,sans-serif;color:#fff;overflow-x:hidden}
 button,input,textarea{font:inherit}
-body::before{content:"";position:fixed;inset:-30%;z-index:-3;background:radial-gradient(circle at 20% 25%,#7900ff55,transparent 35%),radial-gradient(circle at 80% 30%,#005dff44,transparent 35%),radial-gradient(circle at 50% 85%,#ff005522,transparent 35%);filter:blur(35px);animation:backgroundMove 13s ease-in-out infinite alternate}
-body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background-image:linear-gradient(#ffffff09 1px,transparent 1px),linear-gradient(90deg,#ffffff09 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 90%)}
-@keyframes backgroundMove{0%{transform:translate(-3%,0) rotate(0)}100%{transform:translate(3%,3%) rotate(8deg)}}
-.orb{position:fixed;width:180px;height:180px;border-radius:50%;filter:blur(75px);opacity:.18;pointer-events:none;z-index:-1;animation:floatOrb 10s ease-in-out infinite alternate}
-.orb.one{background:#8b35ff;top:15%;left:-90px}
-.orb.two{background:#00c8ff;bottom:10%;right:-90px;animation-delay:-4s}
-@keyframes floatOrb{to{transform:translate(80px,100px) scale(1.5)}}
+body:before{content:"";position:fixed;inset:-30%;z-index:-3;background:radial-gradient(circle at 20% 25%,#7900ff55,transparent 35%),radial-gradient(circle at 80% 30%,#005dff44,transparent 35%),radial-gradient(circle at 50% 85%,#ff005522,transparent 35%);filter:blur(35px);animation:bgMove 13s ease-in-out infinite alternate}
+body:after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background-image:linear-gradient(#ffffff09 1px,transparent 1px),linear-gradient(90deg,#ffffff09 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 90%)}
+@keyframes bgMove{to{transform:translate(3%,3%) rotate(8deg)}}
+.orb{position:fixed;width:180px;height:180px;border-radius:50%;filter:blur(75px);opacity:.18;pointer-events:none;z-index:-1;animation:orbFloat 10s ease-in-out infinite alternate}
+.orb.one{background:#8b35ff;top:15%;left:-90px}.orb.two{background:#00c8ff;bottom:10%;right:-90px;animation-delay:-4s}
+@keyframes orbFloat{to{transform:translate(80px,100px) scale(1.5)}}
 
-/* INTRO */
+/* BRAND INTRO */
 #intro{position:fixed;inset:0;z-index:100;background:#050505;color:#f5d58a;display:grid;place-items:center;overflow:hidden;transition:opacity .8s,visibility .8s}
 #intro.hide{opacity:0;visibility:hidden;pointer-events:none}
-.scene{width:100%;height:100%;display:grid;place-items:center;background:radial-gradient(ellipse,#292015,#100e0b 40%,#030303 78%);position:relative}
-.scene::before{content:"";position:absolute;inset:-40%;background:linear-gradient(105deg,transparent 43%,#f6d78a22 49%,#fff4c255 50%,transparent 57%);transform:translateX(-100%);animation:beam 5s ease-in-out infinite}
+.scene{width:100%;height:100%;display:grid;place-items:center;position:relative;background:radial-gradient(ellipse,#292015,#100e0b 40%,#030303 78%)}
+.scene:before{content:"";position:absolute;inset:-40%;background:linear-gradient(105deg,transparent 43%,#f6d78a22 49%,#fff4c255 50%,transparent 57%);transform:translateX(-100%);animation:beam 5s ease-in-out infinite}
 .content{text-align:center;z-index:1;padding:24px;animation:arrive 1.5s ease-out both}
 .mark{font-size:clamp(76px,16vw,190px);font-weight:900;letter-spacing:.06em;line-height:1;color:#f4d58c;text-shadow:0 0 12px #e4ae4c99,0 0 45px #d99b35aa;animation:glow 2.5s infinite alternate}
 .mark span{color:#fff2cb}
@@ -35,9 +33,9 @@ body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;bac
 @keyframes beam{0%,10%{transform:translateX(-100%)}65%,100%{transform:translateX(100%)}}
 @keyframes arrive{from{opacity:0;transform:scale(.78);filter:blur(12px)}to{opacity:1;transform:scale(1);filter:blur(0)}}
 @keyframes expand{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@keyframes glow{from{filter:brightness(.85)}to{filter:brightness(1.25)}}
+@keyframes glow{to{filter:brightness(1.25)}}
 
-/* HEADER AND SEARCH */
+/* HEADER */
 header{max-width:1100px;margin:auto;padding:27px 17px 12px}
 .studio-label{color:#c28cff;font-size:10px;font-weight:bold;letter-spacing:3px;margin-bottom:5px}
 .brand{display:flex;align-items:center;gap:12px}
@@ -45,529 +43,489 @@ header{max-width:1100px;margin:auto;padding:27px 17px 12px}
 header h1{font-size:25px;margin:0;letter-spacing:1px;text-shadow:0 0 15px #8b35ff}
 header p{color:#aaa;font-size:13px;margin:7px 0 20px}
 .top{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap}
-.top input{flex:1 1 220px;min-width:0;padding:14px;border:1px solid #7343bc;border-radius:14px;background:#111126dd;color:#fff;outline:none;font-size:14px;transition:.3s}
+.top input{flex:1 1 220px;min-width:0;padding:14px;border:1px solid #7343bc;border-radius:14px;background:#111126dd;color:white;outline:none;font-size:14px;transition:.3s}
 .top input:focus{border-color:var(--blue);box-shadow:0 0 18px #00c8ff55}
 .top input::placeholder{color:#888}
 
-/* BUTTONS */
+/* LIQUID BUTTONS */
 .btn,.play{position:relative;isolation:isolate;overflow:hidden;border:0;cursor:pointer;font-weight:900;transition:transform .25s,box-shadow .3s,filter .3s}
-.btn{padding:13px 18px;border-radius:13px;background:linear-gradient(120deg,#742cff,#00aaff);color:#fff;box-shadow:0 5px 20px #662aff55;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+.btn{padding:13px 18px;border-radius:13px;background:linear-gradient(120deg,#742cff,#00aaff);color:white;box-shadow:0 5px 20px #662aff55;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;white-space:nowrap}
 .btn.gold{background:linear-gradient(120deg,#f7d56c,#c08b16);color:#15100a;box-shadow:0 5px 20px #d4af3755}
-.btn.whatsapp{background:linear-gradient(120deg,#16c85a,#078b42);color:#fff;box-shadow:0 5px 20px #16c85a44}
+.btn.whatsapp{background:linear-gradient(120deg,#20d66b,#078b42);color:white;box-shadow:0 5px 20px #16c85a55}
 .btn:hover,.play:hover{transform:translateY(-3px) scale(1.025);filter:brightness(1.2)}
-.btn:active,.play:active{transform:scale(.93)}
-.btn::before,.play::before{content:"";position:absolute;width:40%;height:300%;top:-100%;left:-70%;transform:rotate(25deg);background:linear-gradient(90deg,transparent,#ffffff66,transparent);transition:left .65s ease;z-index:-1}
-.btn:hover::before,.play:hover::before{left:140%}
+.btn:active,.play:active{transform:scale(.94)}
+.btn:before,.play:before{content:"";position:absolute;width:40%;height:300%;top:-100%;left:-70%;transform:rotate(25deg);background:linear-gradient(90deg,transparent,#ffffff66,transparent);transition:left .65s;z-index:-1}
+.btn:hover:before,.play:hover:before{left:140%}
 .ripple{position:absolute;border-radius:50%;background:#ffffff70;transform:scale(0);animation:ripple .65s linear;pointer-events:none}
 @keyframes ripple{to{transform:scale(4);opacity:0}}
 
-/* GAME COLLECTION */
+/* GAME LIST */
 .section-title{max-width:1100px;margin:25px auto 12px;padding:0 17px;display:flex;align-items:center;justify-content:space-between}
-.section-title h2{margin:0;font-size:19px}
-.game-count{color:#a985ff;font-size:12px}
+.section-title h2{margin:0;font-size:19px}.game-count{color:#a985ff;font-size:12px}
 .grid{max-width:1100px;margin:auto;padding:8px 17px 50px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
 .card{position:relative;min-width:0;padding:16px;border-radius:19px;background:linear-gradient(145deg,#17172d,#0b0b17);border:1px solid #6335a966;box-shadow:0 8px 25px #0008;overflow:hidden;transition:transform .35s,border-color .35s,box-shadow .35s;animation:cardIn .5s ease both}
-.card::before{content:"";position:absolute;width:150px;height:150px;background:#7935ff;filter:blur(75px);opacity:.13;top:-70px;right:-60px;pointer-events:none}
+.card:before{content:"";position:absolute;width:150px;height:150px;background:#7935ff;filter:blur(75px);opacity:.13;top:-70px;right:-60px;pointer-events:none}
 .card:hover{transform:translateY(-6px);border-color:#9b55ff;box-shadow:0 12px 30px #702dff33}
 @keyframes cardIn{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
 .game-icon{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#762cff,#007dff);display:grid;place-items:center;font-size:24px;margin-bottom:13px;box-shadow:0 0 18px #7835ff66}
 .card h3{margin:0 0 5px;font-size:17px;overflow-wrap:anywhere}
 .card small{color:#b18bff;font-size:11px}
 .card p{font-size:12px;line-height:1.5;color:#bbb;min-height:38px;overflow-wrap:anywhere}
-.play{width:100%;margin-top:9px;background:linear-gradient(110deg,#8b35ff,#006dff);color:#fff;padding:12px;border-radius:12px;font-size:14px;box-shadow:0 5px 18px #6025ff55}
+.play{width:100%;margin-top:9px;background:linear-gradient(110deg,#8b35ff,#006dff);color:white;padding:12px;border-radius:12px;font-size:14px;box-shadow:0 5px 18px #6025ff55}
 .empty{max-width:600px;margin:30px auto;padding:35px 20px;text-align:center;border:1px dashed #7845bb;background:#111126aa;border-radius:20px}
-.empty-icon{font-size:48px;margin-bottom:10px}
-.empty h2{margin:0}
-.empty p{color:#aaa;font-size:13px}
+.empty-icon{font-size:48px;margin-bottom:10px}.empty h2{margin:0}.empty p{color:#aaa;font-size:13px}
 
 /* PUBLISH MODAL */
 .modal{position:fixed;inset:0;background:#000c;backdrop-filter:blur(12px);display:none;place-items:center;z-index:50;padding:15px}
 .modal.open{display:grid}
 .box{width:100%;max-width:520px;max-height:90vh;overflow-y:auto;background:linear-gradient(145deg,#1b1b30,#090914);border:1px solid #8246e8;box-shadow:0 0 40px #7133ff33;border-radius:20px;padding:20px;animation:arrive .35s ease}
-.box h2{margin:0 0 15px}
-.box label{display:block;font-size:12px;color:#b9a1e8;margin-top:13px}
-.box input,.box textarea{width:100%;margin-top:6px;padding:13px;border-radius:11px;border:1px solid #49336b;background:#090914;color:#fff;outline:none;font-size:14px}
+.box h2{margin:0 0 15px}.box label{display:block;font-size:12px;color:#b9a1e8;margin-top:13px}
+.box input,.box textarea{width:100%;margin-top:6px;padding:13px;border-radius:11px;border:1px solid #49336b;background:#090914;color:white;outline:none;font-size:14px}
 .box input:focus,.box textarea:focus{border-color:var(--blue);box-shadow:0 0 12px #00c8ff33}
 .box textarea{min-height:110px;resize:vertical}
-.row{display:flex;gap:10px;margin-top:18px}
-.row button{flex:1}
+.row{display:flex;gap:10px;margin-top:18px}.row button{flex:1}
 
-/* GAME PLAYER — DARK BEFORE GAME LOADS */
+/* PLAYER: KEEP GAME HIDDEN BEHIND DARK LOADER UNTIL IT LOADS */
 #player{position:fixed;inset:0;background:#050509;z-index:60;display:none;flex-direction:column}
 #player.open{display:flex}
-#playerBar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;background:#11111f;border-bottom:1px solid #6636ad;min-height:62px}
+#playerBar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;background:#11111f;border-bottom:1px solid #6636ad;min-height:60px}
 #playingTitle{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
 .player-stage{position:relative;flex:1;min-height:0;overflow:hidden;background:#050509}
-#gameFrame{position:absolute;inset:0;display:block;width:100%;height:100%;border:0;background:#050509;opacity:0;transition:opacity .45s ease}
-#gameFrame.loaded{opacity:1}
+#gameFrame{position:absolute;inset:0;display:block;width:100%;height:100%;border:0;background:#050509;opacity:0;visibility:hidden;transition:opacity .5s ease}
+#gameFrame.loaded{opacity:1;visibility:visible}
 
-/* BRAVO2 LOADING OVERLAY */
-#gameLoader{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:25px;background:radial-gradient(ellipse at 50% 42%,#28104e 0%,#100b22 38%,#050509 78%);overflow:hidden;transition:opacity .55s ease,visibility .55s ease}
-#gameLoader::before{content:"";position:absolute;width:65vw;height:65vw;max-width:500px;max-height:500px;border:1px solid #9b55ff22;border-radius:50%;box-shadow:0 0 70px #7133ff18,inset 0 0 70px #7133ff12;animation:loaderOrbit 12s linear infinite}
-#gameLoader::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 35%,#ffffff09 50%,transparent 65%);transform:translateX(-100%);animation:loaderSweep 3.5s ease-in-out infinite}
+/* DARK BRAVO2 LOADER + WATER-LIKE TRANSITION */
+#gameLoader{position:absolute;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:22px;background:radial-gradient(ellipse at 50% 42%,#28104e 0%,#100b22 40%,#050509 78%);opacity:1;visibility:visible;transition:opacity .65s ease,visibility .65s ease}
 #gameLoader.hide{opacity:0;visibility:hidden;pointer-events:none}
-.loader-content{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;width:100%}
+.loader-content{position:relative;z-index:2;width:100%;display:flex;flex-direction:column;align-items:center}
 .loader-logo{font-size:clamp(48px,12vw,86px);font-weight:1000;letter-spacing:3px;color:#f4d58c;text-shadow:0 0 12px #e4ae4c,0 0 35px #8b35ff,0 0 65px #8b35ff;animation:logoPulse 1.8s ease-in-out infinite alternate}
 .loader-logo span{color:#fff}
 .loader-studio{margin-top:5px;color:#d5b8ff;letter-spacing:8px;font-size:12px;font-weight:bold}
-.loader-orbit{width:68px;height:68px;margin:30px 0 24px;border:3px solid #ffffff16;border-top-color:#8b35ff;border-right-color:#00c8ff;border-radius:50%;animation:loaderSpin 1s linear infinite;box-shadow:0 0 25px #8b35ff44}
+.loader-orbit{width:68px;height:68px;margin:28px 0 22px;border:3px solid #ffffff16;border-top-color:#8b35ff;border-right-color:#00c8ff;border-radius:50%;animation:spin 1s linear infinite;box-shadow:0 0 25px #8b35ff44}
 .loader-status{color:#c9b5ec;font-size:13px;margin-bottom:13px;text-align:center;min-height:16px}
 .loader-progress{width:min(310px,85%);height:8px;border-radius:20px;background:#ffffff16;overflow:hidden;box-shadow:inset 0 0 8px #000}
 #loaderBar{width:0%;height:100%;border-radius:20px;background:linear-gradient(90deg,#8b35ff,#00c8ff,#ff267e);box-shadow:0 0 15px #8b35ff;transition:width .3s ease}
 #loaderPercent{margin-top:12px;color:#fff;font-size:13px;font-weight:bold;font-variant-numeric:tabular-nums}
-.loader-tagline{margin-top:30px;font-size:10px;color:#796b91;letter-spacing:3px;text-align:center}
-@keyframes loaderSpin{to{transform:rotate(360deg)}}
+.loader-tagline{margin-top:28px;font-size:10px;color:#796b91;letter-spacing:3px;text-align:center}
+
+/* Decorative concentric water ripples spread on every Play tap */
+.water-ripple{position:absolute;z-index:1;left:50%;top:50%;width:18px;height:18px;border:2px solid #66dfff99;border-radius:50%;transform:translate(-50%,-50%) scale(.1);opacity:0;pointer-events:none;box-shadow:0 0 24px #00c8ff55,inset 0 0 20px #8b35ff44}
+.water-ripple.run{animation:waterSpread 1.35s cubic-bezier(.12,.55,.2,1) forwards}
+.water-ripple:before,.water-ripple:after{content:"";position:absolute;inset:-2px;border:1px solid #a36aff88;border-radius:50%}
+.water-ripple:before{animation:waterSpread 1.35s .16s cubic-bezier(.12,.55,.2,1) forwards}
+.water-ripple:after{animation:waterSpread 1.35s .32s cubic-bezier(.12,.55,.2,1) forwards}
+@keyframes waterSpread{0%{transform:translate(-50%,-50%) scale(.1);opacity:0}12%{opacity:.85}100%{transform:translate(-50%,-50%) scale(38);opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
 @keyframes logoPulse{from{transform:scale(.97);filter:brightness(.85)}to{transform:scale(1.035);filter:brightness(1.3)}}
-@keyframes loaderOrbit{to{transform:rotate(360deg) scale(1.04)}}
-@keyframes loaderSweep{0%,15%{transform:translateX(-100%)}70%,100%{transform:translateX(100%)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
 /* FOOTER */
 footer{text-align:center;padding:20px;border-top:1px solid #ffffff15;color:#777;font-size:11px;letter-spacing:1px}
 footer strong{color:#b68aff}
-
 @media(max-width:600px){
-  header{padding-top:22px}
-  header h1{font-size:22px}
-  .grid{gap:10px;padding-left:12px;padding-right:12px}
-  .card{padding:13px}
-  .card h3{font-size:15px}
-  .top{gap:7px}
-  .top input{flex:1 1 100%;padding:12px 10px}
-  .top .btn{flex:1 1 calc(50% - 7px);padding:12px 9px;font-size:12px}
-  #playerBar{padding:10px}
-  #playerBar .btn{padding:11px 13px;font-size:12px}
+ header{padding-top:22px}header h1{font-size:22px}
+ .grid{gap:10px;padding-left:12px;padding-right:12px}
+ .card{padding:13px}.card h3{font-size:15px}
+ .top{gap:7px}.top input{flex:1 1 100%;padding:12px 9px}
+ .top .btn{flex:1 1 calc(50% - 7px);padding:11px;font-size:12px}
+ #playerBar{padding:10px}#playerBar .btn{padding:11px 13px;font-size:12px}
 }
 @media(max-width:350px){.grid{grid-template-columns:1fr}.loader-tagline{letter-spacing:2px}}
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-}
 </style>
 </head>
-
 <body>
-<div class="orb one"></div>
-<div class="orb two"></div>
+<div class="orb one"></div><div class="orb two"></div>
 
-<!-- BRAVO2 INTRO -->
 <div id="intro">
-  <div class="scene">
-    <div class="content">
-      <div class="mark">BRAVO<span>2</span></div>
-      <div class="rule"></div>
-      <div class="studio">STUDIOS</div>
-      <div class="tag">DREAM IT. CREATE IT. OWN IT.</div>
-    </div>
-  </div>
+ <div class="scene"><div class="content">
+  <div class="mark">BRAVO<span>2</span></div><div class="rule"></div>
+  <div class="studio">STUDIOS</div><div class="tag">DREAM IT. CREATE IT. OWN IT.</div>
+ </div></div>
 </div>
 
-<!-- HEADER -->
 <header>
-  <div class="studio-label">WELCOME TO THE FUTURE OF GAMING</div>
-  <div class="brand">
-    <div class="brand-icon">🎮</div>
-    <h1>BRAVO2 STUDIOS</h1>
-  </div>
-  <p>Discover games. Create games. Play without limits.</p>
-
-  <div class="top">
-    <input id="search" type="search" placeholder="🔍 Search games or creators..." oninput="render()" aria-label="Search games or creators">
-    <button class="btn" type="button" onclick="openAdd()">＋ Add Game</button>
-    <a class="btn whatsapp" href="https://wa.me/256757040535" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
-  </div>
+ <div class="studio-label">WELCOME TO THE FUTURE OF GAMING</div>
+ <div class="brand"><div class="brand-icon">🎮</div><h1>BRAVO2 STUDIOS</h1></div>
+ <p>Discover games. Create games. Play without limits.</p>
+ <div class="top">
+  <input id="search" placeholder="🔍 Search games or creators..." oninput="render()" aria-label="Search games or creators">
+  <button class="btn" type="button" onclick="openAdd()">＋ Add Game</button>
+  <button class="btn gold" id="authButton" type="button" onclick="openAuth()">👤 Creator Login</button>
+  <a class="btn whatsapp" href="https://wa.me/256757040535" target="_blank" rel="noopener noreferrer">💬 WhatsApp Founder</a>
+ </div>
 </header>
 
-<!-- GAME COLLECTION -->
-<div class="section-title">
-  <h2>🔥 Game Collection</h2>
-  <span class="game-count" id="gameCount">0 GAMES</span>
-</div>
-
+<div class="section-title"><h2>🔥 Game Collection</h2><span class="game-count" id="gameCount">CONNECTING TO CLOUD...</span></div>
 <div id="emptyBox" class="empty">
-  <div class="empty-icon">🎮</div>
-  <h2>No games yet</h2>
-  <p>Be the first creator to publish a game!</p>
-  <button class="btn gold" type="button" onclick="openAdd()">＋ Add Your First Game</button>
+ <div class="empty-icon">🎮</div><h2>No games yet</h2>
+ <p>Be the first creator to publish a game!</p>
+ <button class="btn gold" type="button" onclick="openAdd()">＋ Add Your First Game</button>
 </div>
-
 <div class="grid" id="grid"></div>
 
-<!-- PUBLISH GAME MODAL -->
+<div class="modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authHeading">
+ <div class="box">
+  <h2 id="authHeading">👤 Creator Account</h2>
+  <p style="color:#aaa;font-size:13px">Sign in or create an account to publish games to BRAVO2 STUDIOS.</p>
+  <label for="authName">Creator name (for new accounts)</label><input id="authName" maxlength="50" placeholder="Your creator name">
+  <label for="authEmail">Email address</label><input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com">
+  <label for="authPassword">Password</label><input id="authPassword" type="password" autocomplete="current-password" minlength="6" placeholder="At least 6 characters">
+  <p id="authMessage" style="color:#c9b5ec;font-size:12px;min-height:18px"></p>
+  <div class="row">
+   <button class="btn gold" type="button" onclick="signInCreator()">Sign In</button>
+   <button class="btn" type="button" onclick="registerCreator()">Create Account</button>
+  </div>
+  <div class="row"><button class="btn" type="button" onclick="closeAuth()">Close</button></div>
+ </div>
+</div>
+
 <div class="modal" id="addModal" role="dialog" aria-modal="true" aria-labelledby="publishHeading">
-  <div class="box">
-    <h2 id="publishHeading">🚀 Publish Your Game</h2>
-
-    <label for="gTitle">Game title *</label>
-    <input id="gTitle" maxlength="70" placeholder="e.g. Kampala Racing">
-
-    <label for="gName">Your name</label>
-    <input id="gName" maxlength="50" placeholder="e.g. Bravo">
-
-    <label for="gDesc">Short description</label>
-    <input id="gDesc" maxlength="180" placeholder="Describe your game">
-
-    <label for="gLink">Game link (HTTPS)</label>
-    <input id="gLink" type="url" inputmode="url" placeholder="https://example.com/game">
-
-    <label for="gCode">OR paste your complete HTML game code</label>
-    <textarea id="gCode" spellcheck="false" placeholder="&lt;!DOCTYPE html&gt;&#10;&lt;html&gt;&#10;...&#10;&lt;/html&gt;"></textarea>
-
-    <div class="row">
-      <button class="btn gold" type="button" onclick="publishGame()">🚀 Publish</button>
-      <button class="btn" type="button" onclick="closeAdd()">Cancel</button>
-    </div>
+ <div class="box">
+  <h2 id="publishHeading">🚀 Publish Your Game</h2>
+  <label for="gTitle">Game title *</label><input id="gTitle" placeholder="e.g. Kampala Racing" maxlength="70">
+  <label for="gName">Your name</label><input id="gName" placeholder="e.g. Bravo" maxlength="50">
+  <label for="gDesc">Short description</label><input id="gDesc" placeholder="Describe your game" maxlength="180">
+  <label for="gLink">Game link (HTTPS)</label><input id="gLink" type="url" placeholder="https://example.com/game">
+  <label for="gCode">OR paste your complete HTML game code</label>
+  <textarea id="gCode" spellcheck="false" placeholder="&lt;!DOCTYPE html&gt;&#10;&lt;html&gt;&#10;...&#10;&lt;/html&gt;"></textarea>
+  <div class="row">
+   <button class="btn gold" type="button" onclick="publishGame()">🚀 Publish</button>
+   <button class="btn" type="button" onclick="closeAdd()">Cancel</button>
   </div>
+ </div>
 </div>
 
-<!-- GAME PLAYER -->
 <div id="player" aria-label="Game player">
-  <div id="playerBar">
-    <b id="playingTitle">🎮 Playing Game</b>
-    <button class="btn gold" type="button" onclick="closePlayer()">✕ Close</button>
+ <div id="playerBar">
+  <b id="playingTitle">🎮 Playing Game</b>
+  <button class="btn gold" type="button" onclick="closePlayer()">✕ Close</button>
+ </div>
+ <div class="player-stage">
+  <div id="gameLoader">
+   <div class="water-ripple" id="waterRipple"></div>
+   <div class="loader-content">
+    <div class="loader-logo">BRAVO<span>2</span></div>
+    <div class="loader-studio">STUDIOS</div>
+    <div class="loader-orbit"></div>
+    <div class="loader-status" id="loaderStatus">Preparing your game...</div>
+    <div class="loader-progress" role="progressbar" aria-label="Estimated game loading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="loaderBar"></div></div>
+    <div id="loaderPercent">0%</div>
+    <div class="loader-tagline">DREAM IT. CREATE IT. OWN IT.</div>
+   </div>
   </div>
-
-  <div class="player-stage">
-    <!-- Dark BRAVO2 loading screen stays over the game until its frame loads -->
-    <div id="gameLoader">
-      <div class="loader-content">
-        <div class="loader-logo">BRAVO<span>2</span></div>
-        <div class="loader-studio">STUDIOS</div>
-        <div class="loader-orbit"></div>
-        <div class="loader-status" id="loaderStatus">Preparing your game...</div>
-        <div class="loader-progress" role="progressbar" aria-label="Game loading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-          <div id="loaderBar"></div>
-        </div>
-        <div id="loaderPercent">0%</div>
-        <div class="loader-tagline">DREAM IT. CREATE IT. OWN IT.</div>
-      </div>
-    </div>
-
-    <iframe
-      id="gameFrame"
-      title="Game player"
-      allow="fullscreen; autoplay"
-      allowfullscreen
-      sandbox="allow-scripts allow-forms allow-pointer-lock">
-    </iframe>
-  </div>
+  <iframe id="gameFrame" title="Game player" allow="fullscreen; autoplay" allowfullscreen sandbox="allow-scripts allow-forms allow-pointer-lock"></iframe>
+ </div>
 </div>
 
-<footer>
-  POWERED BY <strong>BRAVO2 STUDIOS</strong>
-  <br><br>
-  DREAM IT. CREATE IT. OWN IT.
-</footer>
+<footer>POWERED BY <strong>BRAVO2 STUDIOS</strong><br><br>DREAM IT. CREATE IT. OWN IT.</footer>
 
 <script>
-/* LOCAL GAME COLLECTION
-   Games are stored in this browser on this device.
-   A shared online database is needed for all visitors to see the same games. */
-
+/* SUPABASE CLOUD DATABASE — games live online; only auth sessions are persisted by Supabase */
+const SUPABASE_URL = "YOUR_PROJECT_URL";
+const SUPABASE_ANON_KEY = "YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY";
+let supabaseClient = null;
+let supabaseLoading = null;
 let custom = [];
+let databaseReady = false;
 
-try {
-  const storedGames = JSON.parse(localStorage.getItem('bravo2_games') || '[]');
-  custom = Array.isArray(storedGames) ? storedGames.filter(game =>
-    game && typeof game.title === 'string' &&
-    typeof game.by === 'string' &&
-    typeof game.desc === 'string' &&
-    (typeof game.link === 'string' || typeof game.code === 'string')
-  ) : [];
-} catch (error) {
-  custom = [];
+function ensureSupabase(){
+ if(supabaseClient) return Promise.resolve(supabaseClient);
+ if(supabaseLoading) return supabaseLoading;
+ supabaseLoading = new Promise((resolve,reject)=>{
+  if(window.supabase && window.supabase.createClient){
+   finish(); return;
+  }
+  const script=document.createElement('script');
+  script.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+  script.async=true;
+  script.onload=finish;
+  script.onerror=()=>reject(new Error('Could not load Supabase library. Check your internet connection.'));
+  document.head.appendChild(script);
+  function finish(){
+   try{
+    if(!SUPABASE_URL.startsWith('https://') || SUPABASE_URL.includes('YOUR_PROJECT_URL')) throw new Error('Add your Supabase Project URL in the HTML.');
+    if(!SUPABASE_ANON_KEY || SUPABASE_ANON_KEY.includes('YOUR_SUPABASE_')) throw new Error('Add your Supabase publishable/anon key in the HTML.');
+    supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+    resolve(supabaseClient);
+   }catch(e){reject(e)}
+  }
+ });
+ return supabaseLoading;
 }
 
-function saveGames() {
-  try {
-    localStorage.setItem('bravo2_games', JSON.stringify(custom));
-    return true;
-  } catch (error) {
-    alert('Your browser storage is full. This game could not be saved.');
-    return false;
-  }
+function mapGame(row){
+ return {id:row.id,title:row.title||'Untitled Game',by:row.creator||'Anonymous',desc:row.description||'No description',link:row.game_link||'',code:row.game_code||''};
 }
 
-/* RENDER GAME CARDS — NO DELETE CONTROLS */
-function render() {
-  const searchInput = document.getElementById('search');
-  const q = searchInput.value.toLowerCase().trim();
-  const grid = document.getElementById('grid');
-  const empty = document.getElementById('emptyBox');
-
-  grid.replaceChildren();
-
-  const list = custom.filter(game =>
-    (game.title + ' ' + game.by + ' ' + game.desc).toLowerCase().includes(q)
-  );
-
-  document.getElementById('gameCount').textContent =
-    custom.length + (custom.length === 1 ? ' GAME' : ' GAMES');
-
-  if (list.length === 0) {
-    empty.style.display = 'block';
-
-    if (custom.length > 0 && q) {
-      empty.querySelector('h2').textContent = 'No games found';
-      empty.querySelector('p').textContent = 'Try another search.';
-      empty.querySelector('button').style.display = 'none';
-    } else {
-      empty.querySelector('h2').textContent = 'No games yet';
-      empty.querySelector('p').textContent = 'Be the first creator to publish a game!';
-      empty.querySelector('button').style.display = 'inline-flex';
-    }
-
-    grid.style.display = 'none';
-    return;
-  }
-
-  empty.style.display = 'none';
-  grid.style.display = 'grid';
-
-  list.forEach(game => {
-    const card = document.createElement('article');
-    card.className = 'card';
-
-    const icon = document.createElement('div');
-    icon.className = 'game-icon';
-    icon.textContent = '🎮';
-
-    const title = document.createElement('h3');
-    title.textContent = game.title;
-
-    const author = document.createElement('small');
-    author.textContent = 'BY ' + game.by;
-
-    const desc = document.createElement('p');
-    desc.textContent = game.desc;
-
-    const play = document.createElement('button');
-    play.className = 'play';
-    play.type = 'button';
-    play.textContent = '▶ PLAY NOW';
-    play.addEventListener('click', () => playGame(game.id));
-
-    card.append(icon, title, author, desc, play);
-    grid.appendChild(card);
-  });
-}
-
-/* ADD GAME */
-function openAdd() {
-  document.getElementById('addModal').classList.add('open');
-  setTimeout(() => document.getElementById('gTitle').focus(), 50);
-}
-
-function closeAdd() {
-  document.getElementById('addModal').classList.remove('open');
-}
-
-function publishGame() {
-  const t = document.getElementById('gTitle').value.trim();
-  const n = document.getElementById('gName').value.trim() || 'Anonymous';
-  const d = document.getElementById('gDesc').value.trim() || 'No description';
-  const l = document.getElementById('gLink').value.trim();
-  const c = document.getElementById('gCode').value.trim();
-
-  if (!t) {
-    alert('Please enter a game title.');
-    document.getElementById('gTitle').focus();
-    return;
-  }
-
-  if (!l && !c) {
-    alert('Please enter a game link or paste HTML code.');
-    return;
-  }
-
-  if (l) {
-    try {
-      const url = new URL(l);
-      if (url.protocol !== 'https:') {
-        alert('Please use a secure HTTPS game link.');
-        return;
-      }
-    } catch (error) {
-      alert('Please enter a valid game link.');
-      return;
-    }
-  }
-
-  const newGame = {
-    id: (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + Math.random(),
-    title: t,
-    by: n,
-    desc: d,
-    link: l,
-    code: c
-  };
-
-  custom.push(newGame);
-
-  if (!saveGames()) {
-    custom.pop();
-    return;
-  }
-
-  closeAdd();
-  document.getElementById('search').value = '';
-
-  ['gTitle', 'gName', 'gDesc', 'gLink', 'gCode'].forEach(id => {
-    document.getElementById(id).value = '';
-  });
-
+async function loadGames(){
+ const count=document.getElementById('gameCount');
+ count.textContent='CONNECTING TO CLOUD...';
+ try{
+  await ensureSupabase();
+  count.textContent='LOADING GAMES...';
+  const {data,error}=await supabaseClient.from('bravo2_games')
+   .select('id,title,creator,description,game_link,game_code,created_at')
+   .order('created_at',{ascending:false});
+  if(error) throw error;
+  custom=(data||[]).map(mapGame);
+  databaseReady=true;
   render();
-  alert('🎉 GAME PUBLISHED SUCCESSFULLY!');
+ }catch(error){
+  console.error('Supabase load error:',error);
+  count.textContent='CLOUD CONNECTION ERROR';
+  const empty=document.getElementById('emptyBox');
+  empty.style.display='block';
+  empty.querySelector('h2').textContent='Unable to load games';
+  empty.querySelector('p').textContent='Check your Supabase URL, anon key, bravo2_games table and access policies.';
+ }
 }
 
-/* BRAVO2 GAME LOADING SYSTEM */
-let loaderInterval = null;
-let loaderTimeout = null;
-let launchToken = 0;
-
-function stopLoaderTimers() {
-  if (loaderInterval) clearInterval(loaderInterval);
-  if (loaderTimeout) clearTimeout(loaderTimeout);
-  loaderInterval = null;
-  loaderTimeout = null;
+/* RENDER — published game cards intentionally have no public delete control */
+function render(){
+ const q=document.getElementById('search').value.toLowerCase().trim();
+ const grid=document.getElementById('grid');
+ const empty=document.getElementById('emptyBox');
+ grid.replaceChildren();
+ const list=custom.filter(game=>game&&
+  (String(game.title||'')+' '+String(game.by||'')+' '+String(game.desc||'')).toLowerCase().includes(q));
+ document.getElementById('gameCount').textContent=custom.length+(custom.length===1?' GAME':' GAMES');
+ if(!list.length){
+  empty.style.display='block';
+  if(custom.length&&q){
+   empty.querySelector('h2').textContent='No games found';
+   empty.querySelector('p').textContent='Try another search.';
+   empty.querySelector('button').style.display='none';
+  }else{
+   empty.querySelector('h2').textContent='No games yet';
+   empty.querySelector('p').textContent='Be the first creator to publish a game!';
+   empty.querySelector('button').style.display='inline-flex';
+  }
+  grid.style.display='none';return;
+ }
+ empty.style.display='none';grid.style.display='grid';
+ list.forEach(game=>{
+  const card=document.createElement('article');card.className='card';
+  const icon=document.createElement('div');icon.className='game-icon';icon.textContent='🎮';
+  const title=document.createElement('h3');title.textContent=game.title||'Untitled Game';
+  const author=document.createElement('small');author.textContent='BY '+(game.by||'Anonymous');
+  const desc=document.createElement('p');desc.textContent=game.desc||'No description';
+  const play=document.createElement('button');play.className='play';play.type='button';play.textContent='▶ PLAY NOW';
+  play.addEventListener('click',()=>playGame(game.id));
+  card.append(icon,title,author,desc,play);grid.appendChild(card);
+ });
 }
 
-function updateLoader(percent, message) {
-  const bar = document.getElementById('loaderBar');
-  const number = document.getElementById('loaderPercent');
-  const status = document.getElementById('loaderStatus');
-  const progress = document.querySelector('.loader-progress');
-
-  bar.style.width = percent + '%';
-  number.textContent = percent + '%';
-  status.textContent = message;
-  progress.setAttribute('aria-valuenow', String(percent));
+/* PUBLISH */
+async function openAdd(){
+ try{
+  await ensureSupabase();
+  const {data:{user}}=await supabaseClient.auth.getUser();
+  if(!user){openAuth();document.getElementById('authMessage').textContent='Sign in before publishing a game.';return;}
+  document.getElementById('addModal').classList.add('open');
+ }catch(e){alert(e.message||'Could not connect to Supabase.');}
 }
+function closeAdd(){document.getElementById('addModal').classList.remove('open')}
+function openAuth(){document.getElementById('authModal').classList.add('open')}
+function closeAuth(){document.getElementById('authModal').classList.remove('open')}
+function authMessage(message,isError=false){
+ const el=document.getElementById('authMessage');el.textContent=message;el.style.color=isError?'#ff8b9b':'#c9b5ec';
+}
+async function registerCreator(){
+ const name=document.getElementById('authName').value.trim()||'Creator';
+ const email=document.getElementById('authEmail').value.trim();
+ const password=document.getElementById('authPassword').value;
+ if(!email||password.length<6){authMessage('Enter a valid email and a password of at least 6 characters.',true);return;}
+ try{
+  await ensureSupabase();
+  const {data,error}=await supabaseClient.auth.signUp({email,password,options:{data:{creator_name:name}}});
+  if(error)throw error;
+  if(data.session){authMessage('Account created and signed in. You can publish games.');}
+  else{authMessage('Account created. Check your email to confirm it, then sign in here.');}
+ }catch(e){authMessage(e.message||'Account creation failed.',true);}
+}
+async function signInCreator(){
+ const email=document.getElementById('authEmail').value.trim();
+ const password=document.getElementById('authPassword').value;
+ if(!email||!password){authMessage('Enter your email and password.',true);return;}
+ try{
+  await ensureSupabase();
+  const {error}=await supabaseClient.auth.signInWithPassword({email,password});
+  if(error)throw error;
+  authMessage('Signed in successfully. You can now publish games.');
+  updateAuthButton();
+  setTimeout(closeAuth,700);
+ }catch(e){authMessage(e.message||'Sign-in failed.',true);}
+}
+async function signOutCreator(){
+ try{await ensureSupabase();const {error}=await supabaseClient.auth.signOut();if(error)throw error;updateAuthButton();alert('You have signed out.');}
+ catch(e){alert(e.message||'Could not sign out.');}
+}
+async function updateAuthButton(){
+ const button=document.getElementById('authButton');
+ try{
+  await ensureSupabase();
+  const {data:{user}}=await supabaseClient.auth.getUser();
+  if(user){button.textContent='👤 '+(user.user_metadata?.creator_name||'Account')+' · Sign Out';button.onclick=signOutCreator;}
+  else{button.textContent='👤 Creator Login';button.onclick=openAuth;}
+ }catch(e){button.textContent='👤 Creator Login';button.onclick=openAuth;}
+}
+async function publishGame(){
+  const t=document.getElementById('gTitle').value.trim();
+  const n=document.getElementById('gName').value.trim()||'Anonymous';
+  const d=document.getElementById('gDesc').value.trim()||'No description';
+  const l=document.getElementById('gLink').value.trim();
+  const c=document.getElementById('gCode').value.trim();
 
-function playGame(gameId) {
-  const game = custom.find(item => item.id === gameId);
-  if (!game) return;
-
-  stopLoaderTimers();
-  const token = ++launchToken;
-  const frame = document.getElementById('gameFrame');
-  const loader = document.getElementById('gameLoader');
-
-  document.getElementById('playingTitle').textContent = '🎮 Playing: ' + game.title;
-
-  frame.onload = null;
-  frame.onerror = null;
-  frame.classList.remove('loaded');
-  loader.classList.remove('hide');
-  frame.removeAttribute('src');
-  frame.removeAttribute('srcdoc');
-
-  updateLoader(0, 'Preparing your game...');
-  document.getElementById('player').classList.add('open');
-
-  let progress = 0;
-  const messages = [
-    'Preparing your game...',
-    'Loading game assets...',
-    'Building your play session...',
-    'Almost ready...'
-  ];
-  let messageIndex = 0;
-
-  loaderInterval = setInterval(() => {
-    if (token !== launchToken) return;
-
-    // This is an animated estimate, not a real network download measurement.
-    if (progress < 92) {
-      progress = Math.min(92, progress + Math.max(1, Math.floor(Math.random() * 5)));
-      updateLoader(progress, messages[messageIndex]);
-
-      if (progress > 25 && messageIndex < 1) messageIndex = 1;
-      if (progress > 55 && messageIndex < 2) messageIndex = 2;
-      if (progress > 80 && messageIndex < 3) messageIndex = 3;
+  if(!t){alert('Please enter a game title.');return}
+  if(!l&&!c){alert('Please enter a game link or paste HTML code.');return}
+  if(l){
+    try{const u=new URL(l);if(u.protocol!=='https:'){alert('Please use a secure HTTPS game link.');return}}
+    catch(e){alert('Please enter a valid game link.');return}
+  }
+  try{
+    await ensureSupabase();
+    const {data:{user}}=await supabaseClient.auth.getUser();
+    if(!user){closeAdd();openAuth();authMessage('Please sign in before publishing.');return;}
+    const creatorName=user.user_metadata?.creator_name||n;
+    if(!databaseReady){
+    alert('The cloud database has not finished loading. Please try again in a moment.');
+    return;
     }
-  }, 350);
 
-  loaderTimeout = setTimeout(() => {
-    if (token !== launchToken) return;
-    document.getElementById('loaderStatus').textContent =
-      'This game is taking longer than usual. Please wait...';
-  }, 20000);
+  const publishButton = document.querySelector('#addModal .row button');
+  publishButton.disabled = true;
+  publishButton.textContent = 'Uploading...';
 
-  frame.onload = () => {
-    if (token !== launchToken) return;
+  try{
+    const { error } = await supabaseClient
+      .from('bravo2_games')
+      .insert([{
+        title: t,
+        creator: creatorName,
+        description: d,
+        game_link: l || null,
+        game_code: c || null
+      }]);
 
-    stopLoaderTimers();
-    updateLoader(100, 'Game ready! Enjoy playing.');
+    if(error) throw error;
 
-    setTimeout(() => {
-      if (token !== launchToken) return;
-      loader.classList.add('hide');
-      frame.classList.add('loaded');
-    }, 500);
-  };
-
-  if (game.link) {
-    frame.src = game.link;
-  } else {
-    frame.srcdoc = game.code;
-  }
-}
-
-function closePlayer() {
-  launchToken++;
-  stopLoaderTimers();
-
-  const frame = document.getElementById('gameFrame');
-  frame.onload = null;
-  frame.onerror = null;
-  frame.classList.remove('loaded');
-
-  document.getElementById('player').classList.remove('open');
-  document.getElementById('gameLoader').classList.remove('hide');
-
-  updateLoader(0, 'Preparing your game...');
-  frame.removeAttribute('srcdoc');
-  frame.src = 'about:blank';
-}
-
-/* LIQUID BUTTON RIPPLE */
-document.addEventListener('click', event => {
-  const button = event.target.closest('.btn, .play');
-  if (!button) return;
-
-  const rect = button.getBoundingClientRect();
-  const size = Math.max(rect.width, rect.height);
-  const ripple = document.createElement('span');
-
-  ripple.className = 'ripple';
-  ripple.style.width = size + 'px';
-  ripple.style.height = size + 'px';
-  ripple.style.left = (event.clientX - rect.left - size / 2) + 'px';
-  ripple.style.top = (event.clientY - rect.top - size / 2) + 'px';
-
-  button.appendChild(ripple);
-  setTimeout(() => ripple.remove(), 700);
-});
-
-/* CLOSE MODAL WHEN TAPPING OUTSIDE */
-document.getElementById('addModal').addEventListener('click', event => {
-  if (event.target === event.currentTarget) closeAdd();
-});
-
-/* KEYBOARD CONTROLS */
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape') {
     closeAdd();
-    if (document.getElementById('player').classList.contains('open')) closePlayer();
+    document.getElementById('search').value='';
+    ['gTitle','gName','gDesc','gLink','gCode'].forEach(id=>document.getElementById(id).value='');
+    await loadGames();
+    alert('🎉 GAME PUBLISHED TO THE BRAVO2 CLOUD!');
+  }catch(error){
+    console.error('Supabase publish error:', error);
+    alert('Could not publish game: ' + (error.message || 'Check your Supabase table and insert policy.'));
+  }finally{
+    publishButton.disabled = false;
+    publishButton.textContent = '🚀 Publish';
   }
+  }catch(error){
+    alert(error.message || 'Could not connect to your creator account.');
+  }
+}
+
+/* PLAYER + ANIMATED LOADING */
+let loaderInterval=null,loaderTimeout=null,launchToken=0;
+function stopLoaderTimers(){
+ if(loaderInterval)clearInterval(loaderInterval);
+ if(loaderTimeout)clearTimeout(loaderTimeout);
+ loaderInterval=null;loaderTimeout=null;
+}
+function updateLoader(value,message){
+ document.getElementById('loaderBar').style.width=value+'%';
+ document.getElementById('loaderPercent').textContent=value+'%';
+ document.getElementById('loaderStatus').textContent=message;
+ document.querySelector('.loader-progress').setAttribute('aria-valuenow',String(value));
+}
+function playGame(id){
+ const game=custom.find(item=>item.id===id);if(!game)return;
+ stopLoaderTimers();
+ const token=++launchToken;
+ const frame=document.getElementById('gameFrame');
+ const loader=document.getElementById('gameLoader');
+ const wave=document.getElementById('waterRipple');
+
+ document.getElementById('playingTitle').textContent='🎮 Playing: '+game.title;
+ frame.onload=null;frame.onerror=null;
+ frame.classList.remove('loaded');
+ loader.classList.remove('hide');
+ frame.removeAttribute('src');frame.removeAttribute('srcdoc');
+ updateLoader(0,'Preparing your game...');
+ document.getElementById('player').classList.add('open');
+
+ /* Water ripple spreads outward when Play is tapped */
+ wave.classList.remove('run');
+ void wave.offsetWidth;
+ wave.classList.add('run');
+
+ let progress=0;
+ loaderInterval=setInterval(()=>{
+  if(token!==launchToken)return;
+  if(progress<90){
+   progress=Math.min(90,progress+Math.max(1,Math.floor(Math.random()*5)));
+   let message='Loading game assets...';
+   if(progress<20)message='Preparing your game...';
+   else if(progress>65)message='Almost ready...';
+   updateLoader(progress,message);
+  }
+ },350);
+
+ loaderTimeout=setTimeout(()=>{
+  if(token!==launchToken)return;
+  document.getElementById('loaderStatus').textContent='Still loading... Please wait.';
+ },20000);
+
+ /* Keep the dark loader in front until the iframe reports its document loaded.
+    External pages may block iframe embedding; in that case the loader may remain. */
+ frame.onload=()=>{
+  if(token!==launchToken)return;
+  stopLoaderTimers();
+  updateLoader(100,'Game ready! Enjoy playing.');
+  setTimeout(()=>{
+   if(token!==launchToken)return;
+   loader.classList.add('hide');
+   frame.classList.add('loaded');
+  },500);
+ };
+ if(game.link)frame.src=game.link;
+ else frame.srcdoc=game.code;
+}
+function closePlayer(){
+ launchToken++;stopLoaderTimers();
+ const frame=document.getElementById('gameFrame');
+ frame.onload=null;frame.onerror=null;frame.classList.remove('loaded');
+ document.getElementById('player').classList.remove('open');
+ document.getElementById('gameLoader').classList.remove('hide');
+ document.getElementById('waterRipple').classList.remove('run');
+ updateLoader(0,'Preparing your game...');
+ frame.removeAttribute('srcdoc');frame.src='about:blank';
+}
+
+/* BUTTON RIPPLE */
+document.addEventListener('click',e=>{
+ const button=e.target.closest('.btn,.play');if(!button)return;
+ const rect=button.getBoundingClientRect(),size=Math.max(rect.width,rect.height);
+ const ripple=document.createElement('span');ripple.className='ripple';
+ ripple.style.width=size+'px';ripple.style.height=size+'px';
+ ripple.style.left=(e.clientX-rect.left-size/2)+'px';
+ ripple.style.top=(e.clientY-rect.top-size/2)+'px';
+ button.appendChild(ripple);setTimeout(()=>ripple.remove(),700);
 });
 
-/* INTRO AND STARTUP */
-window.addEventListener('load', () => {
-  setTimeout(() => document.getElementById('intro').classList.add('hide'), 3000);
+/* MODAL + KEYBOARD */
+document.getElementById('addModal').addEventListener('click',e=>{if(e.target===e.currentTarget)closeAdd()});
+document.getElementById('authModal').addEventListener('click',e=>{if(e.target===e.currentTarget)closeAuth()});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){
+  closeAdd();
+  if(document.getElementById('player').classList.contains('open'))closePlayer();
+ }
 });
-
-render();
+setTimeout(()=>document.getElementById('intro').classList.add('hide'),900);
+loadGames();
+ensureSupabase().then(()=>{updateAuthButton();supabaseClient.auth.onAuthStateChange(()=>updateAuthButton());}).catch(e=>{console.warn(e.message);});
 </script>
 </body>
 </html>
-  
