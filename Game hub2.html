@@ -523,7 +523,9 @@ document.addEventListener('keydown',e=>{
   if(document.getElementById('player').classList.contains('open'))closePlayer();
  }
 });
-setTimeout(()=>document.getElementById('intro').classList.add('hide'),900);
+setTimeout(() => {
+  document.getElementById('intro').classList.add('hide');
+}, 3000);
 loadGames();
 ensureSupabase().then(()=>{updateAuthButton();supabaseClient.auth.onAuthStateChange(()=>updateAuthButton());}).catch(e=>{console.warn(e.message);});
 </script>
