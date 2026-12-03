@@ -525,7 +525,7 @@ document.addEventListener('keydown',e=>{
 });
 setTimeout(() => {
   document.getElementById('intro').classList.add('hide');
-}, 3000);
+}, 30000);
 loadGames();
 ensureSupabase().then(()=>{updateAuthButton();supabaseClient.auth.onAuthStateChange(()=>updateAuthButton());}).catch(e=>{console.warn(e.message);});
 </script>
